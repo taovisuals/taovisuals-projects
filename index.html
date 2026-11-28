@@ -606,6 +606,19 @@ body.en-carro{overflow:hidden}
 .aviso{margin:0 0 15px;padding:11px 13px;border:1px solid rgba(255,77,61,.22);border-radius:12px;background:rgba(255,77,61,.11);color:#ff9d93;font-size:13.5px;line-height:1.5}
 .aviso.bien{border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:var(--tinta-suave)}
 
+.sellos{margin:0 0 18px;padding:15px 14px 14px;border:1px solid rgba(255,255,255,.07);border-radius:15px;background:var(--negro)}
+.sellos-cab{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:11px}
+.sellos-cab b{font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--tinta-suave)}
+.sellos-cab span{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.sellos-fila{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.sello{aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(255,255,255,.2);display:grid;place-items:center;color:transparent}
+.sello svg{width:58%;height:58%}
+.sello.si{border:0;background:rgb(var(--fr,255,112,72));color:#0b0b0b}
+.sello.hoy{border-style:solid;border-color:rgba(var(--fr,255,112,72),.75)}
+.sellos p{margin:11px 0 0;font-size:12.5px;line-height:1.45;color:var(--tinta-suave)}
+.sellos.lleno{border-color:rgba(var(--fr,255,112,72),.5)}
+.sellos.lleno p{color:var(--tinta,#fff)}
+.sellos .lnk{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 .marcador{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
 .marcador div{padding:15px 14px;border:1px solid rgba(255,255,255,.07);border-radius:15px;background:var(--negro)}
 .marcador b{display:block;font-size:27px;font-weight:700;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
@@ -1663,7 +1676,11 @@ body.en-carro{overflow:hidden}
     return cliente().then(function(c){
       return c.rpc("tmr_mi_cuenta").then(function(r){
         if(r.error) throw r.error;
-        return r.data || {};
+        var d = r.data || {};
+        return c.rpc("tmr_mis_sellos").then(function(q){
+          if(q && !q.error && q.data){ d.sellos = q.data; vistoSellos(q.data, true); }
+          return d;
+        }, function(){ return d; });
       });
     });
   };
@@ -1697,6 +1714,40 @@ body.en-carro{overflow:hidden}
   }
 
   /* ---------- Panel de la cuenta ---------- */
+  /* ---------- Sellos: uno por cada dia con 10 minutos o mas de radio ---------- */
+  var CHULO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var GRACIAS = "Gracias por escucharnos. Pronto te escribimos por WhatsApp: cada vez estamos m\u00e1s cerca.";
+  function pintaSellos(q){
+    if(!q) return "";
+    var n = Math.min(q.sellos || 0, 10), min = Math.floor((q.hoy_seg || 0) / 60), hoyYa = (q.hoy_seg || 0) >= 600, h = "";
+    for(var i = 0; i < 10; i++) h += '<span class="sello' + (i < n ? " si" : (i === n && !hoyYa ? " hoy" : "")) + '">' + CHULO + '</span>';
+    var txt;
+    if(q.completo) txt = "\u00a1Completaste tus 10 sellos! " + GRACIAS +
+      (q.whatsapp ? "" : ' Nos falta tu n\u00famero: <button type="button" class="lnk" data-ir="datos">agr\u00e9galo aqu\u00ed</button>.');
+    else if(hoyYa) txt = "Sello de hoy ganado. Vuelve ma\u00f1ana por el siguiente: te " + (10 - n === 1 ? "falta 1" : "faltan " + (10 - n)) + " para que te escribamos.";
+    else txt = "Escucha 10 minutos en el d\u00eda y ganas un sello" + (min > 0 ? " (llevas " + min + " hoy)" : "") + ". Al completar 10 te escribimos por WhatsApp.";
+    return '<div class="sellos' + (q.completo ? " lleno" : "") + '">' +
+      '<div class="sellos-cab"><b>Tus sellos</b><span>' + n + ' de 10</span></div>' +
+      '<div class="sellos-fila" role="img" aria-label="' + n + ' de 10 sellos">' + h + '</div>' +
+      '<p>' + txt + '</p></div>';
+  }
+  // Avisa cuando cae un sello nuevo. "callado" solo guarda la cuenta (al abrir la hoja).
+  function vistoSellos(q, callado){
+    if(!q) return;
+    var antes = -1; try { antes = parseInt(localStorage.getItem("tmr-sellos"), 10); } catch(e){}
+    if(isNaN(antes)) antes = -1;
+    var n = q.sellos || 0;
+    try { localStorage.setItem("tmr-sellos", String(n)); } catch(e){}
+    if(callado || antes < 0 || n <= antes) return;
+    if(q.completo){
+      cuenta().then(function(c){ perfilCache = c.perfil; abre(); pintaCuenta(c, "\u00a1Sello 10 de 10!"); }).catch(function(){});
+    } else avisa("Ganaste tu sello de hoy \u00b7 " + n + " de 10");
+  }
+  var revisaSellos = function(){
+    if(!sb) return;
+    sb.rpc("tmr_mis_sellos").then(function(q){ if(q && !q.error && q.data) vistoSellos(q.data); }, function(){});
+  };
+
   function pintaCuenta(c, msg){
     var nom = (c.perfil && c.perfil.nombre) ? c.perfil.nombre.split(" ")[0] : "oyente";
     var min = Math.floor((c.segundos || 0) / 60);
@@ -1704,6 +1755,7 @@ body.en-carro{overflow:hidden}
       '<h2>Hola, ' + esc(nom) + '</h2>' +
       '<p class="sub">Estos son tus beneficios por estar registrado.</p>' +
       (msg ? '<p class="aviso bien">' + esc(msg) + '</p>' : '') +
+      pintaSellos(c.sellos) +
       '<div class="marcador">' +
         '<div><b>' + min + '</b><span>Minutos oídos</span></div>' +
         '<div><b>' + ((c.pedidos||[]).length + (c.saludos||[]).length) + '</b><span>Al aire</span></div>' +
@@ -1895,7 +1947,11 @@ body.en-carro{overflow:hidden}
         });
     }).catch(function(){ abriendo = false; });
   };
-  var latido = function(){ if(sb && escucha) sb.rpc("tmr_latido", { p_escucha: escucha }).then(function(){}, function(){}); };
+  var latidos = 0;
+  var latido = function(){
+    if(!sb || !escucha) return;
+    sb.rpc("tmr_latido", { p_escucha: escucha }).then(function(){ if(++latidos % 2 === 0) revisaSellos(); }, function(){});
+  };
 
   // El latido normal se cancela si el navegador cambia de pagina, y ahi se
   // pierde lo que la persona alcanzo a oir. Este va con keepalive, que el

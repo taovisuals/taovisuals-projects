@@ -199,7 +199,8 @@ section{margin-bottom:34px}
     return cliente()
       .then(function(c){
         return Promise.all([ c.rpc("tmr_panel", { p_dias: dias }), traeAire(),
-          c.rpc("tmr_panel_dispositivos").then(function(r){ disp = (r && !r.error) ? r.data : null; }, function(){ disp = null; }) ]);
+          c.rpc("tmr_panel_dispositivos").then(function(r){ disp = (r && !r.error) ? r.data : null; }, function(){ disp = null; }),
+          c.rpc("tmr_panel_sellos").then(function(r){ sellos = (r && !r.error) ? r.data : null; }, function(){ sellos = null; }) ]);
       })
       .then(function(par){
         var r = par[0];
@@ -254,6 +255,7 @@ section{margin-bottom:34px}
     html += cola("Pedidos de canciones", datos.pedidos || [], "pedido");
     html += cola("Saludos", datos.saludos || [], "saludo");
     html += oyentes(datos.oyentes || []);
+    html += tablaSellos(sellos);
     html += visitantes(disp);
     html += '<p class="pie">Se actualiza solo cada 30 segundos. Los datos salen de tu propio Supabase.</p>';
 
@@ -266,6 +268,15 @@ section{margin-bottom:34px}
     document.getElementById("bDias").addEventListener("click", function(){
       dias = dias === 7 ? 30 : (dias === 30 ? 90 : 7);
       trae();
+    });
+    Array.prototype.forEach.call(raiz.querySelectorAll("[data-contactado]"), function(b){
+      b.addEventListener("click", function(){
+        var p = b.getAttribute("data-contactado").split("|");
+        b.disabled = true; b.textContent = "…";
+        sb.rpc("tmr_panel_sello_contactado", { p_oyente: p[0], p_hecho: p[1] === "1" })
+          .then(function(x){ if(x.error) throw x.error; return trae(); })
+          .catch(function(e){ b.disabled = false; alert(enEspanol(e)); });
+      });
     });
     Array.prototype.forEach.call(raiz.querySelectorAll("[data-marcar]"), function(b){
       b.addEventListener("click", function(){
@@ -297,6 +308,36 @@ section{margin-bottom:34px}
 
   /* Navegadores que oyen sin cuenta. Cuando uno se registra desde el mismo
      navegador, sus minutos pasan al oyente y aqui queda con su nombre. */
+  /* Sellos: un sello por cada dia con 10 minutos o mas de escucha. Al llegar
+     a 10 el oyente ve el mensaje de gracias y aqui queda para escribirle. */
+  var sellos = null;
+  function waDe(tel, nombre){
+    var d = String(tel || "").replace(/\D/g, "");
+    if(d.length === 10) d = "57" + d;
+    if(d.length < 11) return "";
+    var n = String(nombre || "").split(" ")[0];
+    return "https://wa.me/" + d + "?text=" + encodeURIComponent("Hola " + n + ", te escribimos de TripMind Radio. Gracias por escucharnos: completaste tus 10 sellos.");
+  }
+  function tablaSellos(arr){
+    if(!arr) return "";
+    var porEscribir = arr.filter(function(o){ return o.sellos >= 10 && !o.contactado_at; }).length;
+    var h = '<section><h2 class="sec">Sellos de oyentes' + (porEscribir ? ' · ' + porEscribir + ' por escribir' : '') + '</h2>';
+    if(!arr.length) return h + '<p class="nada">Nadie tiene sellos todavía. Se gana uno por cada día con 10 minutos o más de escucha.</p></section>';
+    h += '<div class="envuelve"><table class="tabla"><thead><tr><th>Oyente</th><th class="num">Sellos</th><th class="num">WhatsApp</th></tr></thead><tbody>' +
+      arr.map(function(o){
+        var lleno = o.sellos >= 10, wa = waDe(o.telefono, o.nombre), acc;
+        if(!lleno) acc = '<span class="pt">faltan ' + (10 - o.sellos) + '</span>';
+        else if(o.contactado_at) acc = '<span class="pt">Contactado ' + esc(hace(o.contactado_at)) + '</span> <button class="bt chico" type="button" data-contactado="' + esc(o.id) + '|0">Deshacer</button>';
+        else acc = (wa ? '<a class="bt chico" href="' + esc(wa) + '" target="_blank" rel="noopener">Escribirle</a> ' : '<span class="pt">Sin número</span> ') +
+                   '<button class="bt chico" type="button" data-contactado="' + esc(o.id) + '|1">Ya le escribí</button>';
+        return '<tr' + (lleno && !o.contactado_at ? ' class="vivo"' : '') + '><td><div class="nom">' + esc(o.nombre || "—") + '</div>' +
+          '<div class="pt">' + esc(o.ciudad || "") + (lleno && o.logrado_at ? ' · llegó a 10 ' + esc(hace(o.logrado_at)) : '') + '</div></td>' +
+          '<td class="num">' + Math.min(o.sellos, 10) + ' / 10</td><td class="num">' + acc + '</td></tr>';
+      }).join("") + '</tbody></table></div>' +
+      '<p class="pie" style="margin-top:10px">Un sello por cada día con 10 minutos o más de radio. Al llegar a 10, el oyente ve el mensaje de gracias y queda aquí para que le escribas.</p></section>';
+    return h;
+  }
+
   var disp = null;
   var TIPO = { pc:"PC", movil:"Celular", tablet:"Tablet", "tv-carro":"TV o carro" };
   function visitantes(d){
