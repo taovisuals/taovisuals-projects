@@ -328,6 +328,8 @@ footer.pie .marca .mini{width:34px;height:34px}
 .banner-patro.con-anuncio{padding:0;border:0;background:none}
 .ad-caja{position:relative;display:block;flex:1;min-width:0;aspect-ratio:16 / 5;border-radius:14px;overflow:hidden;background:#0b0b0b;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .ad-caja video,.ad-caja img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ad-caja video{pointer-events:none}
+.ad-caja video::-webkit-media-controls,.ad-caja video::-webkit-media-controls-panel,.ad-caja video::-webkit-media-controls-start-playback-button,.ad-caja video::-webkit-media-controls-overlay-play-button{display:none !important;-webkit-appearance:none;opacity:0}
 .ad-caja::after{content:"";position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);pointer-events:none}
 .ad-etq{position:absolute;left:7px;top:6px;font-size:7px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.62);background:rgba(0,0,0,.5);padding:3px 6px;border-radius:5px;pointer-events:none}
 .bp-rotulo{flex:none;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:#5c5c5c;white-space:nowrap}
@@ -2147,8 +2149,16 @@ var TM_PATROCINIOS = [
     };
     var anda = function(){
       if(!vid) return;
-      if(enVista && !document.hidden){ var pr = vid.play(); if(pr && pr.catch) pr.catch(function(){}); }
+      if(enVista && !document.hidden){ var pr = vid.play(); if(pr && pr.catch) pr.catch(function(){ espera(); }); }
       else vid.pause();
+    };
+    // Si el telefono no deja arrancar el video solo (ahorro de bateria),
+    // no se muestra boton: arranca con el primer toque en cualquier parte.
+    var esperando = false;
+    var toque = function(){ if(vid && vid.paused) anda(); };
+    var espera = function(){
+      if(esperando) return; esperando = true;
+      ["touchend","click","keydown"].forEach(function(ev){ document.addEventListener(ev, toque, { passive:true, capture:true }); });
     };
     banda.classList.add("con-anuncio"); banda.hidden = false;
     monta();
@@ -2162,8 +2172,8 @@ var TM_PATROCINIOS = [
       if(mq && mq.matches && atajos){ if(banda.previousElementSibling !== atajos) atajos.parentNode.insertBefore(banda, atajos.nextSibling); }
       else if(banda.parentNode !== casa){ casa.insertBefore(banda, vecino && vecino.parentNode === casa ? vecino : null); }
     };
-    ubica();
-    if(mq){ if(mq.addEventListener) mq.addEventListener("change", ubica); else if(mq.addListener) mq.addListener(ubica); }
+    ubica(); anda();
+    if(mq){ if(mq.addEventListener) mq.addEventListener("change", function(){ ubica(); anda(); }); else if(mq.addListener) mq.addListener(function(){ ubica(); anda(); }); }
     if("IntersectionObserver" in window) new IntersectionObserver(function(es){ enVista = es[0].isIntersecting; anda(); }, { threshold: .25 }).observe(banda);
     document.addEventListener("visibilitychange", anda);
     return;
