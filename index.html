@@ -452,7 +452,13 @@ body.en-carro{overflow:hidden}
   .banner-ahora{padding:9px 13px;margin-bottom:8px}
   .escena .ahora{padding:11px 16px}
   .pie-min > .mono{display:none}
-  .centro .banner-patro{width:100%;max-width:none;margin:0}
+  .centro .banner-patro{width:84%;max-width:none;margin:0 auto}
+  .centro .telemetria{margin-top:0;border-radius:12px}
+  .centro .telemetria span{padding:7px 6px;gap:3px}
+  .centro .telemetria i{font-size:8px}
+  .centro .telemetria b{font-size:11px}
+  .banner-ahora .ba-fotos img{width:34px;height:34px}
+  .banner-ahora .ba-txt b{font-size:14.5px}
   .ba-barra{margin:9px 0 6px}
   .banner-parrilla,.banner-plat,.banner-patro{margin-bottom:8px}
   .pie-min{padding-bottom:calc(16px + env(safe-area-inset-bottom, 0px))}
@@ -2526,8 +2532,8 @@ var TM_PLATAFORMAS = [
   var pon = function(){
     var p = document.getElementById("baProg"), mp = document.getElementById("menuProg");
     if(mp) mp.textContent = (p && p.textContent.trim()) ? "Al aire \u00b7 " + p.textContent.trim() : "Al aire";
-    var et = q("#btnCuenta .et"), mc = document.getElementById("menuCuenta");
-    if(mc) mc.textContent = (et && et.textContent.trim() && et.textContent.trim() !== "Entrar") ? "Mi cuenta y mis sellos" : "Entrar o registrarme";
+    var mc = document.getElementById("menuCuenta");
+    var bc = q("#btnCuenta"); if(mc) mc.textContent = (bc && bc.classList.contains("dentro")) ? "Mi cuenta y mis sellos" : "Entrar o registrarme";
     var ins = menu.querySelector('[data-menu="instalar"]');
     if(ins) ins.hidden = !window.__tmInstall;
   };
