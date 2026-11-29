@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sobre nosotros · TripMind Radio</title>
+<meta name="description" content="Qué es TripMind Radio, en qué etapa estamos, nuestra misión y visión, cómo funciona el espacio de publicidad y respuestas a las preguntas más comunes.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="icon" href="../assets/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--negro:#0d0d0d;--tinta:#fff;--suave:#a6a6a6;--aire:#ff4d3d;--ease:cubic-bezier(.22,1,.36,1);
+  --gl:max(20px,env(safe-area-inset-left,0px));--gr:max(20px,env(safe-area-inset-right,0px))}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Montserrat,system-ui,-apple-system,sans-serif;background:var(--negro);color:var(--tinta);
+  -webkit-font-smoothing:antialiased;line-height:1.72}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--negro);z-index:9}
+.caja{max-width:720px;margin:0 auto;padding:env(safe-area-inset-top,0px) var(--gr) calc(80px + env(safe-area-inset-bottom,0px)) var(--gl)}
+.barra{display:flex;align-items:center;height:64px}
+.volver{display:inline-flex;align-items:center;gap:8px;color:var(--suave);text-decoration:none;font-size:11px;
+  letter-spacing:.16em;text-transform:uppercase;transition:color .35s var(--ease)}
+.volver:hover{color:var(--tinta)}
+h1{font-size:clamp(24px,6.5vw,33px);font-weight:600;letter-spacing:-.025em;line-height:1.12;margin:18px 0 6px}
+.fecha{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6f6f6f;margin-bottom:30px}
+h2{font-size:14px;font-weight:600;letter-spacing:.01em;margin:30px 0 9px;color:var(--tinta)}
+p,li{font-size:14px;color:var(--suave)}
+p{margin-bottom:12px}
+ul{margin:0 0 12px 18px}
+li{margin-bottom:6px}
+a{color:var(--tinta);text-decoration:underline;text-underline-offset:3px}
+strong{color:var(--tinta);font-weight:600}
+.dato{border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:16px 18px;margin:22px 0;background:rgba(255,255,255,.015)}
+.dato p:last-child{margin-bottom:0}
+.lema{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--aire);margin-top:26px}
+h1{margin-top:8px}
+.entrada{font-size:16px;color:#d6d6d6;line-height:1.65;margin-bottom:8px}
+.indice{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+.indice a{font-size:12px;font-weight:600;text-decoration:none;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.12);color:#d6d6d6;transition:border-color .3s,color .3s}
+.indice a:hover{border-color:rgba(255,255,255,.4);color:#fff}
+section{padding-top:22px;scroll-margin-top:12px}
+.sec{font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--aire);margin:26px 0 4px}
+h2.gr{font-size:clamp(20px,5.2vw,25px);font-weight:600;letter-spacing:-.02em;line-height:1.2;margin:0 0 14px}
+.manif p{font-size:15.5px;color:#e4e4e4;line-height:1.7}
+.manif p.sec{font-size:11px;color:var(--aire);line-height:1.72}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 4px}
+@media (max-width:560px){.dos{grid-template-columns:1fr}}
+.dos .dato{margin:0}
+.dato h3{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--tinta);margin-bottom:8px}
+.pasos{list-style:none;margin:6px 0 14px;counter-reset:p}
+.pasos li{counter-increment:p;position:relative;padding:0 0 12px 40px;margin:0}
+.pasos li::before{content:counter(p);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--tinta)}
+details{border-top:1px solid rgba(255,255,255,.08)}
+details:last-of-type{border-bottom:1px solid rgba(255,255,255,.08)}
+summary{list-style:none;cursor:pointer;padding:16px 30px 16px 0;position:relative;font-size:14.5px;font-weight:600;color:var(--tinta);line-height:1.4}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:13px;font-size:20px;font-weight:400;color:var(--suave);transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding-right:20px}
+.cta{display:inline-flex;align-items:center;gap:8px;margin:6px 10px 6px 0;padding:12px 18px;border-radius:999px;background:#fff;color:#0d0d0d;font-size:13px;font-weight:600;text-decoration:none}
+.cta.gris{background:rgba(255,255,255,.08);color:#fff}
+.fin{margin-top:40px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6f6f6f}
+</style>
+</head>
+<body>
+<div class="caja">
+  <nav class="barra"><a class="volver" href="../">&larr; Volver a la radio</a></nav>
+
+  <p class="lema">To us for us</p>
+  <h1>Sobre TripMind Radio</h1>
+  <p class="fecha">Actualizado en noviembre de 2026</p>
+  <p class="entrada">Somos una radio virtual hecha en Colombia. Sonamos las 24 horas por internet, y esta p&aacute;gina explica qui&eacute;nes somos, en qu&eacute; momento estamos y c&oacute;mo funciona todo.</p>
+
+  <div class="indice">
+    <a href="#manifiesto">Manifiesto</a><a href="#etapa">En qu&eacute; etapa estamos</a><a href="#mision">Misi&oacute;n y visi&oacute;n</a><a href="#publicidad">Publicidad</a><a href="#preguntas">Preguntas</a>
+  </div>
+
+  <section id="manifiesto" class="manif">
+    <p class="sec">Manifiesto</p>
+    <h2 class="gr">Una radio de nosotros, para nosotros.</h2>
+    <p>TripMind Radio naci&oacute; de las ganas de tener un lugar propio para la m&uacute;sica que nos mueve. No nacimos para vender: nacimos para sonar.</p>
+    <p>Creemos en la radio como compa&ntilde;&iacute;a. En poner play y sentir que hay alguien del otro lado, a la hora que sea, sin algoritmos decidiendo por ti.</p>
+    <p>Creemos en lo que se construye en comunidad. Por eso abrimos nuestro espacio a quienes hacen m&uacute;sica y a los negocios que est&aacute;n empezando y necesitan que alguien los escuche.</p>
+    <p>Y creemos en decir las cosas como son: estamos empezando, estamos probando y vamos a ir contando cada paso.</p>
+  </section>
+
+  <section id="etapa">
+    <p class="sec">En qu&eacute; etapa estamos</p>
+    <h2 class="gr">Estamos en etapa de prueba.</h2>
+    <p>Hoy TripMind Radio es un <strong>proyecto independiente y sin &aacute;nimo de lucro</strong>: no cobramos por escucharnos, no cobramos por la publicidad que ves aqu&iacute; y la radio no genera ingresos. Se sostiene con el tiempo y los recursos de quienes la hacemos.</p>
+    <p>Estar en prueba significa que la programaci&oacute;n, los horarios, la p&aacute;gina y la app pueden cambiar mientras afinamos. Si algo falla o tienes una idea, <a href="https://wa.me/573117034957">escr&iacute;benos</a>: nos sirve mucho.</p>
+    <p>Si esto cambia el d&iacute;a de ma&ntilde;ana, lo vamos a decir aqu&iacute; mismo, con fecha.</p>
+  </section>
+
+  <section id="mision">
+    <p class="sec">Misi&oacute;n, visi&oacute;n y valores</p>
+    <div class="dos">
+      <div class="dato"><h3>Misi&oacute;n</h3><p>Acompa&ntilde;ar a quien nos escucha con m&uacute;sica bien escogida a cualquier hora del d&iacute;a, y ser una vitrina abierta para el talento y los negocios que est&aacute;n creciendo a nuestro alrededor.</p></div>
+      <div class="dato"><h3>Visi&oacute;n</h3><p>Ser una radio virtual de referencia hecha en Colombia: una comunidad de oyentes, artistas y marcas que crece junta, con una voz propia y cada vez m&aacute;s cerca de su gente.</p></div>
+    </div>
+    <ul style="margin-top:16px">
+      <li><strong>Comunidad primero.</strong> Lo hacemos para la gente que nos oye, no para las cifras.</li>
+      <li><strong>Transparencia.</strong> Decimos en qu&eacute; etapa estamos y c&oacute;mo funcionan las cosas.</li>
+      <li><strong>Criterio.</strong> Cuidamos lo que suena y lo que mostramos.</li>
+      <li><strong>Apoyo mutuo.</strong> Si a alguien de nuestro entorno le va bien, a todos nos va bien.</li>
+      <li><strong>Respeto por tus datos.</strong> Pedimos lo m&iacute;nimo y no lo vendemos. Est&aacute; todo en el <a href="../privacidad/">aviso de privacidad</a>.</li>
+    </ul>
+  </section>
+
+  <section id="publicidad">
+    <p class="sec">Publicidad</p>
+    <h2 class="gr">Un espacio de apoyo, no un negocio.</h2>
+    <p>El &aacute;rea de publicidad de TripMind Radio es, por ahora, un <strong>espacio de apoyo</strong>: una vitrina para negocios y proyectos que necesitan difusi&oacute;n y ven en nuestra radio un buen lugar para darse a conocer. <strong>En esta etapa no tiene costo.</strong></p>
+    <p>Como el espacio es limitado y queremos cuidar a quien nos escucha, cada solicitud pasa por una revisi&oacute;n:</p>
+    <ol class="pasos">
+      <li><strong>Nos escribes</strong> y nos cuentas qu&eacute; es tu negocio y qu&eacute; quieres mostrar.</li>
+      <li><strong>Revisamos el negocio:</strong> que sea real, legal y que tenga sentido para nuestra audiencia.</li>
+      <li><strong>Revisamos la pieza:</strong> que diga la verdad y tenga buena calidad. Si no tienes una, te orientamos con el formato.</li>
+      <li><strong>Te damos respuesta</strong> y, si entra, acordamos por cu&aacute;nto tiempo va a estar al aire.</li>
+    </ol>
+    <div class="dato">
+      <h3>Derecho de admisi&oacute;n</h3>
+      <p>TripMind Radio se reserva el derecho de aceptar, rechazar o retirar cualquier anuncio en cualquier momento. Presentar una solicitud no garantiza un espacio.</p>
+      <p>No publicamos anuncios enga&ntilde;osos, ofertas ilegales, propaganda pol&iacute;tica, apuestas, contenido para adultos ni mensajes que discriminen o ataquen a alguien.</p>
+      <p>Mostrar un anuncio no significa que TripMind Radio responda por los productos o servicios de esa marca.</p>
+    </div>
+    <p><a class="cta" href="https://wa.me/573117034957?text=Hola%2C%20quiero%20saber%20c%C3%B3mo%20mostrar%20mi%20negocio%20en%20TripMind%20Radio">Quiero mostrar mi negocio</a><a class="cta gris" href="mailto:tripmindradio@gmail.com">tripmindradio@gmail.com</a></p>
+  </section>
+
+  <section id="preguntas">
+    <p class="sec">Preguntas frecuentes</p>
+    <h2 class="gr">Lo que m&aacute;s nos preguntan.</h2>
+
+    <details><summary>&iquest;Qu&eacute; es TripMind Radio?</summary><p>Una radio virtual: transmitimos por internet las 24 horas, con programas distintos seg&uacute;n la hora del d&iacute;a. No estamos en el dial FM ni AM.</p></details>
+    <details><summary>&iquest;Escucharlos tiene alg&uacute;n costo?</summary><p>No. Escuchar es gratis y no necesitas registrarte.</p></details>
+    <details><summary>&iquest;D&oacute;nde los puedo escuchar?</summary><p>En <a href="../">tripmindradio.com</a>, desde el celular, el computador, la tablet o el carro. Tambi&eacute;n puedes instalar la p&aacute;gina como app y encontrarnos en TuneIn y Streema.</p></details>
+    <details><summary>&iquest;Para qu&eacute; sirve registrarme?</summary><p>Para pedir canciones, mandar saludos al aire y ganar sellos por escucharnos: un sello por cada d&iacute;a que nos oigas 10 minutos o m&aacute;s. Al completar 10 nos ponemos en contacto contigo por WhatsApp.</p></details>
+    <details><summary>&iquest;Qu&eacute; hacen con mis datos?</summary><p>Los usamos solo para tu cuenta y para lo que t&uacute; pidas: saludos, canciones y avisos de la emisora. No los vendemos. El detalle est&aacute; en el <a href="../privacidad/">aviso de privacidad</a>.</p></details>
+    <details><summary>&iquest;TripMind Radio gana dinero con esto?</summary><p>No. En esta etapa la radio no cobra ni genera ingresos. Si eso cambia, lo contaremos en esta p&aacute;gina.</p></details>
+    <details><summary>&iquest;Los anuncios que aparecen son pagos?</summary><p>No. Son de negocios y proyectos que apoyamos en esta etapa, incluidos algunos de nuestro propio entorno. Nadie paga por aparecer.</p></details>
+    <details><summary>&iquest;C&oacute;mo hago para que mi negocio aparezca?</summary><p>Escr&iacute;benos por <a href="https://wa.me/573117034957">WhatsApp</a> o a <a href="mailto:tripmindradio@gmail.com">tripmindradio@gmail.com</a>. Tu solicitud pasa por la revisi&oacute;n que explicamos en la secci&oacute;n de <a href="#publicidad">publicidad</a>.</p></details>
+    <details><summary>&iquest;Aceptan a todos los negocios?</summary><p>No. El espacio es limitado y nos reservamos el derecho de admisi&oacute;n: revisamos el negocio y la pieza antes de publicar, y podemos retirar un anuncio en cualquier momento.</p></details>
+    <details><summary>&iquest;Qu&eacute; formato debe tener el anuncio?</summary><p>Una pieza horizontal de 1280 &times; 400 p&iacute;xeles. Puede ser imagen (JPG o PNG) o video corto sin sonido, de 6 a 10 segundos. Si no la tienes, te orientamos.</p></details>
+    <details><summary>&iquest;C&oacute;mo los contacto?</summary><p>Por WhatsApp al <a href="https://wa.me/573117034957">+57 311 703 4957</a> o al correo <a href="mailto:tripmindradio@gmail.com">tripmindradio@gmail.com</a>.</p></details>
+  </section>
+
+  <p class="fin">TripMind Radio &middot; To us for us</p>
+</div>
+</body>
+</html>
