@@ -200,6 +200,7 @@ section{margin-bottom:34px}
       .then(function(c){
         return Promise.all([ c.rpc("tmr_panel", { p_dias: dias }), traeAire(),
           c.rpc("tmr_panel_dispositivos").then(function(r){ disp = (r && !r.error) ? r.data : null; }, function(){ disp = null; }),
+          c.rpc("tmr_panel_push").then(function(r){ push = (r && !r.error) ? r.data : null; }, function(){ push = null; }),
           c.rpc("tmr_panel_sellos").then(function(r){ sellos = (r && !r.error) ? r.data : null; }, function(){ sellos = null; }) ]);
       })
       .then(function(par){
@@ -256,6 +257,7 @@ section{margin-bottom:34px}
     html += cola("Saludos", datos.saludos || [], "saludo");
     html += oyentes(datos.oyentes || []);
     html += tablaSellos(sellos);
+    html += cajaAvisos(push);
     html += visitantes(disp);
     html += '<p class="pie">Se actualiza solo cada 30 segundos. Los datos salen de tu propio Supabase.</p>';
 
@@ -268,6 +270,18 @@ section{margin-bottom:34px}
     document.getElementById("bDias").addEventListener("click", function(){
       dias = dias === 7 ? 30 : (dias === 30 ? 90 : 7);
       trae();
+    });
+    var fa = document.getElementById("fAviso");
+    if(fa) fa.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var t = fa.titulo.value.trim(), c = fa.cuerpo.value.trim(), b = fa.querySelector("button");
+      if(!t || !c) return;
+      if(!confirm("Se va a enviar este aviso a " + ((push && push.novedades) || 0) + " dispositivos:\n\n" + t + "\n" + c)) return;
+      b.disabled = true; b.textContent = "Enviando…";
+      aviso({ modo:"difusion", titulo:t, cuerpo:c }).then(function(r){
+        alert(r && r.enviado ? "Enviado a " + r.ok + " dispositivos" + (r.mal ? " (" + r.mal + " fallaron)" : "") : "No se pudo enviar: " + ((r && r.error) || "error"));
+        trae();
+      });
     });
     Array.prototype.forEach.call(raiz.querySelectorAll("[data-contactado]"), function(b){
       b.addEventListener("click", function(){
@@ -283,7 +297,7 @@ section{margin-bottom:34px}
         var p = b.getAttribute("data-marcar").split("|");
         b.disabled = true; b.textContent = "…";
         sb.rpc("tmr_panel_marcar", { p_tipo:p[0], p_id:+p[1], p_estado:p[2] })
-          .then(function(x){ if(x.error) throw x.error; return trae(); })
+          .then(function(x){ if(x.error) throw x.error; if(p[2] === "al_aire") aviso({ modo:"aire", tipo:p[0], id:+p[1] }); return trae(); })
           .catch(function(e){ b.disabled = false; alert(enEspanol(e)); });
       });
     });
@@ -335,6 +349,31 @@ section{margin-bottom:34px}
           '<td class="num">' + Math.min(o.sellos, 10) + ' / 10</td><td class="num">' + acc + '</td></tr>';
       }).join("") + '</tbody></table></div>' +
       '<p class="pie" style="margin-top:10px">Un sello por cada día con 10 minutos o más de radio. Al llegar a 10, el oyente ve el mensaje de gracias y queda aquí para que le escribas.</p></section>';
+    return h;
+  }
+
+  /* Avisos (notificaciones). El envio lo hace la funcion tmr-push con la sesion del admin. */
+  var push = null;
+  var PROG = { arranque:"El Arranque", brunch:"Brunch", tardeo:"El Tardeo", backhome:"Back Home", melodic:"Melodic Nights" };
+  function aviso(cuerpo){
+    return sb.auth.getSession().then(function(r){
+      var tk = r && r.data && r.data.session && r.data.session.access_token;
+      return fetch(SB_URL + "/functions/v1/tmr-push", { method:"POST",
+        headers:{ "Content-Type":"application/json", "apikey":SB_KEY, "Authorization":"Bearer " + tk }, body: JSON.stringify(cuerpo) });
+    }).then(function(r){ return r.json(); }).catch(function(e){ return { error: String(e && e.message || e) }; });
+  }
+  function cajaAvisos(d){
+    if(!d) return "";
+    var pp = d.por_programa || {};
+    var h = '<section><h2 class="sec">Avisos al celular</h2><div class="tarjetas">' +
+      tarjeta(d.total, "Dispositivos con avisos", !!d.total) + tarjeta(d.con_cuenta, "Con cuenta") + tarjeta(d.novedades, "Aceptan novedades") + '</div>';
+    var ks = Object.keys(PROG).filter(function(k){ return pp[k]; });
+    if(ks.length) h += '<p class="pie" style="margin:10px 0">Piden aviso al empezar: ' + ks.map(function(k){ return esc(PROG[k]) + " (" + pp[k] + ")"; }).join(" · ") + '</p>';
+    h += '<form id="fAviso" style="display:grid;gap:8px;max-width:520px;margin-top:12px">' +
+      '<input name="titulo" maxlength="60" placeholder="Título (ej. Set nuevo esta noche)" style="padding:11px 13px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:#0d0d0d;color:#fff;font:inherit">' +
+      '<input name="cuerpo" maxlength="160" placeholder="Texto del aviso" style="padding:11px 13px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:#0d0d0d;color:#fff;font:inherit">' +
+      '<div><button class="bt chico lleno" type="submit"' + (d.novedades ? "" : " disabled") + '>Enviar aviso de novedad</button></div></form>' +
+      '<p class="pie" style="margin-top:10px">El aviso de inicio de programa sale solo. Al marcar un saludo o pedido como "Al aire", a esa persona le llega su aviso. Este formulario es para novedades y le llega a quien las aceptó.</p></section>';
     return h;
   }
 

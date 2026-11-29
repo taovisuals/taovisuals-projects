@@ -1,6 +1,6 @@
 // TripMind Radio — service worker. Cachea la cáscara de la app para que abra rápido
 // y se pueda instalar. El stream y la API de "ahora suena" nunca se cachean.
-const VERSION = "tmr-v49";
+const VERSION = "tmr-v50";
 const SHELL = [
   "./",
   "index.html",
@@ -55,4 +55,26 @@ self.addEventListener("fetch", (e) => {
 
   // Resto de la cáscara: caché primero.
   e.respondWith(caches.match(req).then((hit) => hit || fetch(req)));
+});
+
+// Avisos: muestra la notificacion que llega y, al tocarla, abre o enfoca la radio.
+self.addEventListener("push", (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (err) { d = { cuerpo: e.data ? e.data.text() : "" }; }
+  e.waitUntil(self.registration.showNotification(d.titulo || "TripMind Radio", {
+    body: d.cuerpo || "",
+    icon: "assets/icons/icon-192.png",
+    badge: "assets/icons/favicon-32.png",
+    tag: d.etiqueta || "tripmind",
+    renotify: true,
+    data: { url: d.url || "./" }
+  }));
+});
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const url = (e.notification.data && e.notification.data.url) || "./";
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((cs) => {
+    for (const c of cs) { if (c.url.indexOf(self.location.origin) === 0 && "focus" in c) return c.focus(); }
+    return self.clients.openWindow(url);
+  }));
 });
