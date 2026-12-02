@@ -328,7 +328,7 @@ footer.pie .marca .mini{width:34px;height:34px}
 .banner-patro.con-anuncio{padding:0;border:0;background:none}
 .ad-caja{position:relative;display:block;flex:1;min-width:0;aspect-ratio:16 / 5;border-radius:14px;overflow:hidden;background:#0b0b0b;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .ad-caja video,.ad-caja img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.ad-caja video{pointer-events:none}
+.ad-caja video{pointer-events:none;transition:opacity .35s}
 .ad-caja video::-webkit-media-controls,.ad-caja video::-webkit-media-controls-panel,.ad-caja video::-webkit-media-controls-start-playback-button,.ad-caja video::-webkit-media-controls-overlay-play-button{display:none !important;-webkit-appearance:none;opacity:0}
 .ad-caja::after{content:"";position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);pointer-events:none}
 .ad-etq{position:absolute;left:7px;top:6px;font-size:7px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.62);background:rgba(0,0,0,.5);padding:3px 6px;border-radius:5px;pointer-events:none}
@@ -2337,7 +2337,16 @@ var TM_PATROCINIOS = [
         vid = document.createElement("video");
         vid.muted = true; vid.loop = ads.length < 2; vid.playsInline = true; vid.autoplay = true; vid.preload = "metadata";
         vid.setAttribute("muted", ""); vid.setAttribute("playsinline", ""); vid.setAttribute("disablepictureinpicture", "");
-        if(an.imagen) vid.poster = an.imagen;
+        if(an.imagen){
+          // La imagen va siempre debajo: si el celular no deja arrancar el video
+          // (ahorro de bateria, navegador dentro de una app), se ve la pieza igual.
+          var fondo = document.createElement("img");
+          fondo.src = an.imagen; fondo.alt = an.marca || "Publicidad"; fondo.decoding = "async";
+          a.appendChild(fondo);
+          vid.poster = an.imagen;
+        }
+        vid.style.opacity = "0";
+        vid.addEventListener("playing", function(){ this.style.opacity = "1"; });
         vid.src = an.video;
         a.appendChild(vid);
         if(ads.length > 1){
