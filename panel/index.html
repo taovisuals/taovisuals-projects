@@ -110,7 +110,22 @@ section{margin-bottom:34px}
   var SB_KEY = "sb_publishable_e4i4OidvddMs1-eQ9GzvEA_nNFVTuQp";
   var raiz = document.getElementById("raiz");
   var AZURA = "https://panel.tripmindradio.com/api/nowplaying/tripmind_radio";
-  var sb = null, datos = null, aire = null, dias = 7, refresco = null;
+  var sb = null, datos = null, aire = null, dias = 7, refresco = null, enLinea = null;
+
+  // Pestanas abiertas en la web publica. El panel escucha el canal de
+  // presencia sin registrarse, asi que no se cuenta a si mismo.
+  var sigPresencia = function(c){
+    if(c._presencia) return;
+    var ch = c.channel("tmr-presencia");
+    c._presencia = ch;
+    var cuenta = function(){
+      try { enLinea = Object.keys(ch.presenceState()).length; } catch(e){}
+    };
+    ch.on("presence", { event: "sync" }, cuenta)
+      .on("presence", { event: "join" }, cuenta)
+      .on("presence", { event: "leave" }, cuenta)
+      .subscribe();
+  };
 
   // AzuraCast cuenta desde el servidor, asi que este numero es el real:
   // no depende de que nadie se registre ni se puede inflar desde el navegador.
@@ -150,6 +165,7 @@ section{margin-bottom:34px}
       sb = m.createClient(SB_URL, SB_KEY, {
         auth: { persistSession:true, autoRefreshToken:true, detectSessionInUrl:true, storageKey:"tmr-sesion", flowType:"pkce" }
       });
+      sigPresencia(sb);
       return sb;
     });
   };
@@ -310,11 +326,16 @@ section{margin-bottom:34px}
     var l = aire.listeners || {};
     var cuantos = (l.current != null ? l.current : (l.unique != null ? l.unique : l.total)) || 0;
     var caido = aire.is_online === false;
+    var m = (aire.station && aire.station.mounts && aire.station.mounts[0]) || {};
+    var detalle = [];
+    if(m.bitrate) detalle.push("Calidad " + m.bitrate + " kbps");
+    if(enLinea != null) detalle.push(enLinea + " pestañas en la web");
     return '<div class="aire-ahora' + (caido ? " caido" : "") + '">' +
       '<div class="izq">' +
         '<div class="et">' + (caido ? "Fuera del aire" : "Sonando ahora") + '</div>' +
         '<div class="tit">' + esc(s.title || s.text || "—") + '</div>' +
         (s.artist ? '<div class="art">' + esc(s.artist) + '</div>' : '') +
+        (detalle.length ? '<div class="art">' + esc(detalle.join(" · ")) + '</div>' : '') +
       '</div>' +
       '<div class="cont"><b>' + num(cuantos) + '</b><span>Conectados</span></div>' +
     '</div>';
