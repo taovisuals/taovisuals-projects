@@ -1557,8 +1557,8 @@ html.con-foto .tm-fondo .locutor{-webkit-mask-image:linear-gradient(180deg,#000 
     { id:"backhome", desde:18, hasta:24, nombre:"Back Home With Us", color:"255,72,96"   },
     // Franja con locutor real. dias: 1 = lunes. Queda apagada hasta que "inicio" tenga fecha (AAAA-MM-DD);
     // mientras tanto solo se ve con ?franja=ritual para previsualizar.
-    { id:"ritual",   desde:20, hasta:24, nombre:"Ritual",            color:"186,104,255", dias:[1,2,3], inicio:"2026-12-02", locutor:"Diego Cifuentes", foto:"assets/img/diego-cifu-ritual-2.webp", generos:["Funk","Tribal","Trance"] },
-    { id:"previa",   desde:20, hasta:24, nombre:"La Previa",           color:"255,150,70", dias:[4,5,6], inicio:"2026-12-03", extra:["2026-12-02"], locutor:"Capital Sun", foto:null, generos:["House","Tech house"] }
+    { id:"ritual",   desde:20, hasta:24, nombre:"Ritual",            color:"186,104,255", dias:[1,2,3,4], inicio:"2026-12-02", locutor:"Diego Cifuentes", foto:"assets/img/diego-cifu-ritual-2.webp", generos:["Funk","Tribal","Trance"] },
+    { id:"previa",   desde:20, hasta:24, nombre:"La Previa",           color:"255,150,70", dias:[5,6], inicio:"2026-12-03", extra:["2026-12-02"], locutor:"Capital Sun", foto:null, generos:["House","Tech house"] }
   ];
   var colorFranja = "255,255,255";
   var minutoBogota = function(){
@@ -2482,8 +2482,6 @@ var TM_ANUNCIOS = [
     video:  "assets/ads/dayder.mp4",
     imagen: "assets/ads/dayder.jpg",
     url: "https://dayder-eventos.netlify.app/" },
-  { marca: "La Sala Music", video: "assets/ads/la-sala-music.mp4", imagen: "assets/ads/la-sala-music.jpg",
-    url: "https://wa.me/573007970694?text=" + encodeURIComponent("Hola, los escuché en TripMind Radio y quiero más información de La Sala Music") },
   { marca: "DayModa, alquiler de vestidos en Barranquilla", video: "assets/ads/daymoda.mp4", imagen: "assets/ads/daymoda.jpg",
     url: "https://daymoda-bq.netlify.app/" },
   { marca: "Thorne Store, iPhone y accesorios en Barranquilla", video: "assets/ads/thorne-store.mp4", imagen: "assets/ads/thorne-store.jpg",
@@ -2647,7 +2645,7 @@ var TM_PLATAFORMAS = [
     { nombre:"Back Home With Us",  desde:18, hasta:24, horas:"6p\u201312a" },
     { nombre:"Melodic Nights",     desde:0,  hasta:4,  horas:"12a\u20134a"  }
   ];
-  // Noches con locutor (Ritual lun-mie, La Previa jue-sab): Back Home hasta las 8 p. m. y luego el programa.
+  // Noches con locutor (Ritual lun-jue, La Previa vie-sab): Back Home hasta las 8 p. m. y luego el programa.
   var NOCHE = [["ritual","Ritual"],["previa","La Previa"]];
   var forzNoche = false, pidio = (location.search.match(/[?&]franja=([a-z]+)/) || [])[1];
   var alAire = (window.tmFranjaActual || {}).id;
