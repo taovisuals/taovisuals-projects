@@ -800,7 +800,7 @@ html.con-foto .tm-fondo .locutor{-webkit-mask-image:linear-gradient(180deg,#000 
    pasa a la tarjeta de "Sonando ahora" para no taparle la cara. */
 .host-hero,.ahora-logo{display:none}
 @media (max-width:999px){
-  html.con-foto .tm-fondo .locutor{left:50%;right:auto;top:52px;width:170vw;max-width:none;opacity:1;transform:translateX(-50%);-webkit-mask-image:linear-gradient(180deg,#000 38%,transparent 66%);mask-image:linear-gradient(180deg,#000 38%,transparent 66%)}
+  html.con-foto .tm-fondo .locutor{left:50%;right:auto;top:52px;width:var(--loc-ancho,170vw);max-width:none;opacity:1;transform:translateX(-50%);-webkit-mask-image:linear-gradient(180deg,#000 38%,transparent 66%);mask-image:linear-gradient(180deg,#000 38%,transparent 66%)}
   html.con-foto .escena .caratula{display:none}
   html.con-locutor .host-hero{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:min(36vh,300px);text-align:center;width:100%}
   html.con-locutor:not(.con-foto) .host-hero{padding-top:6px}
@@ -1564,7 +1564,7 @@ html.con-foto .tm-fondo .locutor{-webkit-mask-image:linear-gradient(180deg,#000 
     // Franja con locutor real. dias: 1 = lunes. Queda apagada hasta que "inicio" tenga fecha (AAAA-MM-DD);
     // mientras tanto solo se ve con ?franja=ritual para previsualizar.
     { id:"ritual",   desde:20, hasta:24, nombre:"Ritual",            color:"186,104,255", dias:[1,2,3], inicio:"2026-12-02", locutor:"Diego Cifuentes", foto:"assets/img/diego-cifu-ritual-2.webp", generos:["Funk","Tribal","Trance"] },
-    { id:"depre",    desde:20, hasta:24, nombre:"De Pre Con TripMind", color:"255,150,70", dias:[4,5,6], inicio:"2026-12-03", locutor:"Thorne", foto:null, generos:["House","Tech house"] }
+    { id:"depre",    desde:20, hasta:24, nombre:"De Pre Con TripMind", color:"255,150,70", dias:[4,5,6], inicio:"2026-12-03", locutor:"Thorne", foto:"assets/img/thorne-depre.webp", ancho:"118vw", generos:["House","Tech house"] }
   ];
   var colorFranja = "255,255,255";
   var minutoBogota = function(){
@@ -1575,7 +1575,7 @@ html.con-foto .tm-fondo .locutor{-webkit-mask-image:linear-gradient(180deg,#000 
       return h * 60 + m;
     } catch(e){ var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
   };
-  var FOTO = { Roxie:"assets/img/roxie-mini.jpg", Matt:"assets/img/matt-mini.jpg", "Diego Cifuentes":"assets/img/diego-mini.jpg" };
+  var FOTO = { Roxie:"assets/img/roxie-mini.jpg", Matt:"assets/img/matt-mini.jpg", "Diego Cifuentes":"assets/img/diego-mini.jpg", Thorne:"assets/img/thorne-mini.jpg" };
   var hoyBogota = function(){
     try {
       var p = new Intl.DateTimeFormat("en-CA", { timeZone:"America/Bogota", year:"numeric", month:"2-digit", day:"2-digit", weekday:"short" }).formatToParts(new Date());
@@ -1616,6 +1616,7 @@ html.con-foto .tm-fondo .locutor{-webkit-mask-image:linear-gradient(180deg,#000 
     raiz.classList.toggle("con-locutor", !!f.locutor);
     raiz.classList.toggle("con-foto", !!(f.locutor && f.foto));
     if(f.foto) raiz.style.setProperty("--foto-locutor", 'url("' + f.foto + '")');
+    raiz.style.setProperty("--loc-ancho", f.ancho || "170vw");
     var hhT = document.querySelector(".hh-titulo"), hhG = document.querySelector(".hh-generos");
     if(hhT && f.locutor){
       hhT.textContent = f.nombre; hhT.classList.toggle("largo", f.nombre.length > 10);
