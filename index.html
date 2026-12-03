@@ -32,7 +32,7 @@
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Outfit:wght@200;300;400&display=swap">
 <script>
 (function(){
   try{
@@ -687,6 +687,99 @@ html.menu-on .btn-menu i{transform:rotate(90deg)}
 .menu-it:nth-of-type(1){transition-delay:.05s}.menu-it:nth-of-type(2){transition-delay:.09s}.menu-it:nth-of-type(3){transition-delay:.13s}.menu-it:nth-of-type(4){transition-delay:.17s}.menu-it:nth-of-type(5){transition-delay:.21s}.menu-it:nth-of-type(6){transition-delay:.25s}.menu-it:nth-of-type(7){transition-delay:.29s}.menu-it:nth-of-type(8){transition-delay:.33s}.menu-it:nth-of-type(9){transition-delay:.37s}.menu-it:nth-of-type(10){transition-delay:.41s}.menu-it:nth-of-type(11){transition-delay:.45s}
 @media (max-width:480px){ .btn-menu{width:34px;height:34px;margin-right:8px} .top .pill-aire{display:none} .menu{padding-left:16px;padding-right:6px} .menu-it{padding:12px 8px;gap:11px;font-size:14.5px} }
 @media (prefers-reduced-motion:reduce){ #app,.menu-it{transition-duration:.01s} }
+
+/* ===== Rebrand 2026 · Vidrio, noche y señal =====
+   Fondo de luz azul real que cae a ciruela, foto como textura suave,
+   superficies de vidrio esmerilado, titulos finos en Outfit y la onda
+   rojo-magenta como unico color vivo. El logo siempre en su caratula azul. */
+:root{
+  --negro:#0b1026; --superficie:rgba(255,255,255,.07); --superficie-2:rgba(255,255,255,.11); --linea:rgba(255,255,255,.14); --tinta-suave:#b9bedb;
+  --vidrio:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.04));
+  --vidrio-borde:rgba(255,255,255,.16);
+  --vidrio-sombra:inset 0 1px 0 rgba(255,255,255,.22),0 24px 60px -24px rgba(2,4,20,.7);
+  --senal-a:#ff7a5c; --senal-b:#e0368c;
+  --fondo:radial-gradient(85% 55% at 12% 6%,#2d4fae 0%,rgba(45,79,174,0) 70%),radial-gradient(80% 55% at 92% 88%,#5b1d6c 0%,rgba(91,29,108,0) 72%),radial-gradient(60% 40% at 80% 20%,#141c4a 0%,rgba(20,28,74,0) 70%),#0b1026;
+}
+body,#app{background:var(--fondo)}
+.tm-fondo{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.tm-fondo .foto{position:absolute;inset:-4%;background:url(assets/img/fondo-glass.jpg) 50% 24%/cover no-repeat;opacity:.2;mix-blend-mode:luminosity;animation:tmKen 22s ease-in-out infinite alternate}
+.tm-fondo .locutor{position:absolute;right:-8vw;top:6vh;width:min(70vh,820px);aspect-ratio:9/16;background:no-repeat 50% 0/contain;opacity:0;transition:opacity 1.2s var(--ease)}
+html[data-franja="ritual"] .tm-fondo .locutor{background-image:url(assets/img/diego-cifu-puntos.webp);opacity:.95}
+.tm-fondo .grano{position:absolute;inset:0;width:100%;height:100%;opacity:.16;mix-blend-mode:overlay}
+.tm-fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,30,.45) 0%,rgba(8,10,30,0) 22%,rgba(8,10,30,0) 70%,rgba(8,10,30,.6) 100%)}
+@keyframes tmKen{from{transform:scale(1.08)}to{transform:scale(1)}}
+.escena{background:transparent}
+.rejilla{opacity:.35}
+header.top{background:rgba(11,16,38,.5)}
+header.top.scroll{border-bottom-color:rgba(255,255,255,.08)}
+body::before{background:#0b1026}
+
+/* Vidrio */
+.ahora,.banner-ahora,.banner-parrilla,.banner-sono,.banner-patro,.banner-plat,.banner-loc,.telemetria,.dock-in,.btn-cmp,.btn-wid,.btn-cuenta,.btn-menu,.carro-b,.carro-x{
+  background:var(--vidrio);border:1px solid var(--vidrio-borde);box-shadow:var(--vidrio-sombra);
+  -webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%)}
+.ahora,.banner-ahora,.banner-parrilla,.banner-sono,.banner-patro,.banner-plat,.banner-loc{border-radius:24px}
+.banner-patro.con-anuncio{padding:8px}
+.ad-caja{border-radius:18px}
+.btn-cmp:hover,.btn-wid:hover,.btn-cuenta:hover{background:rgba(255,255,255,.16)}
+.btn-gris{background:var(--vidrio);border:1px solid var(--vidrio-borde);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px)}
+.btn-gris:hover{background:rgba(255,255,255,.16)}
+.telemetria span+span{border-left-color:rgba(255,255,255,.1)}
+.hoja-caja,.menu{background:rgba(16,22,52,.86);-webkit-backdrop-filter:blur(30px) saturate(150%);backdrop-filter:blur(30px) saturate(150%)}
+.hoja-caja{border-color:var(--vidrio-borde)}
+.campo input,.campo textarea{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+
+/* Caratula: el logo siempre en primer plano */
+.caratula{background:radial-gradient(75% 85% at 30% 25%,#3561c9 0%,#14215a 55%,#0a0f2c 100%);border-radius:34px;box-shadow:0 40px 100px -30px rgba(2,4,20,.9),inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.1)}
+.caratula .logo-hero{width:80%}
+.caratula .esquina{color:rgba(255,255,255,.7)}
+
+/* Tipografia fina para lo que suena y los programas */
+.ahora .t b,.ba-txt b,.bl-txt b,.carro-centro b{font-family:"Outfit","Montserrat",sans-serif;font-weight:300;letter-spacing:-.01em}
+.ahora .t b{font-size:19px}
+.ba-txt b{font-size:22px;font-weight:200}
+.bp2-prog b{font-family:"Outfit","Montserrat",sans-serif;font-weight:400}
+.carro-centro b{font-weight:200;letter-spacing:-.03em}
+
+/* Señal: degradado rojo-magenta */
+.ba-barra span,.ld-barra i{background:linear-gradient(90deg,var(--senal-a),var(--senal-b));box-shadow:0 0 12px rgba(224,54,140,.6)}
+.bp2-prog.vivo,.dias button.on{border-color:rgba(255,255,255,.22);background:linear-gradient(120deg,rgba(255,122,92,.22),rgba(224,54,140,.22))}
+.dias button.on{color:#fff}
+.eq i{background:linear-gradient(0deg,var(--senal-b),var(--senal-a))}
+.vol input::-webkit-slider-thumb{background:#fff}
+
+/* Play: perla blanca con brillo rosado cuando suena */
+.play-xl{background:radial-gradient(circle at 35% 28%,#ffffff 0%,#f4f1f6 45%,#e7c9db 100%);box-shadow:0 0 0 8px rgba(255,255,255,.06),0 14px 40px rgba(0,0,0,.35)}
+.sonando .play-xl{box-shadow:0 0 0 8px rgba(255,255,255,.07),0 14px 50px rgba(224,54,140,.6);animation:tmRespira 2.03s ease-in-out infinite}
+@keyframes tmRespira{50%{transform:scale(1.04)}}
+.play-m{background:radial-gradient(circle at 35% 28%,#ffffff 0%,#f4f1f6 45%,#e7c9db 100%)}
+
+/* Modo carro */
+.carro-medio{display:flex;flex-direction:column;justify-content:center;gap:4vh;flex:1}
+.carro{background:var(--fondo)}
+.carro-logo{width:clamp(110px,24vh,200px);height:clamp(110px,24vh,200px);flex:none;margin:0 auto 1.5vh;border-radius:26px;display:grid;place-items:center;background:radial-gradient(75% 85% at 30% 25%,#3561c9 0%,#14215a 55%,#0a0f2c 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 20px 50px -20px rgba(2,4,20,.8)}
+.carro-logo .logo-svg{width:88%;height:88%}
+@media (orientation:landscape){
+  .carro-medio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:3vw;flex:1}
+  .carro-medio .carro-centro{text-align:left;align-items:flex-start}
+  .carro-medio .carro-logo{margin:0 0 1.5vh}
+  .carro-medio .carro-ctl{grid-column:2 / span 2;justify-content:space-around}
+}
+
+/* PC: tres columnas simetricas. Al aire y la parrilla a la izquierda,
+   el reproductor al centro, lo que sono, patrocinio y plataformas a la derecha. */
+@media (min-width:1000px) and (min-height:700px){
+  #app{--col:clamp(280px,24vw,360px)}
+  .escena{padding-left:calc(var(--pr) + var(--col) + 32px);padding-right:calc(var(--pr) + var(--col) + 32px)}
+  .panel-aire{left:var(--pr);right:var(--pr);width:auto;display:grid;grid-template-columns:var(--col) minmax(0,1fr) var(--col);grid-auto-rows:min-content;align-content:center;column-gap:0;row-gap:12px;pointer-events:none}
+  .panel-aire > *{pointer-events:auto}
+  .banner-ahora{grid-column:1;grid-row:1}
+  .banner-parrilla{grid-column:1;grid-row:2 / span 3}
+  .banner-patro,.banner-sono,.banner-plat,.banner-loc{grid-column:3}
+  .banner-patro{grid-row:1}.banner-plat{grid-row:2}.banner-sono{grid-row:3}.banner-loc{grid-row:4;align-self:end}
+  .banner-loc{display:flex}
+}
+@media (prefers-reduced-motion:reduce){ .tm-fondo .foto,.sonando .play-xl{animation:none} }
 </style>
 
 </head>
@@ -752,6 +845,7 @@ html.menu-on .btn-menu i{transform:rotate(90deg)}
 </nav>
 
 <div id="app">
+  <div class="tm-fondo" aria-hidden="true"><div class="foto"></div><div class="locutor"></div><svg class="grano"><filter id="tmGrano"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#tmGrano)"/></svg></div>
   <header class="top entra" id="top">
     <div class="wrap">
       <button class="btn-menu" type="button" id="btnMenu" aria-label="Abrir el menú" aria-expanded="false" aria-controls="menu"><i></i></button>
@@ -914,11 +1008,13 @@ html.menu-on .btn-menu i{transform:rotate(90deg)}
     <span class="mono" id="carroHora"></span>
     <button class="carro-x" type="button" id="carroSalir">Salir</button>
   </div>
-  <div class="carro-centro"><b data-titulo>TripMind Radio</b><span data-artista></span></div>
+  <div class="carro-medio">
+  <div class="carro-centro"><div class="carro-logo"><svg class="logo-svg" role="img" aria-label="TripMind Radio"><use href="#tm-logo"/></svg></div><b data-titulo>TripMind Radio</b><span data-artista></span></div>
   <div class="carro-ctl">
     <button class="carro-b" type="button" id="carroMenos" aria-label="Bajar volumen">&minus;</button>
     <button class="play-xl" type="button" data-play aria-label="Reproducir la radio"><span class="ico"><svg class="i-play" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg><svg class="i-pausa" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg></span></button>
     <button class="carro-b" type="button" id="carroMas" aria-label="Subir volumen">+</button>
+  </div>
   </div>
   <div class="carro-pie">
     <img src="assets/qr-entrar.svg" width="120" height="120" alt="C&oacute;digo QR para abrir TripMind Radio en el celular">
