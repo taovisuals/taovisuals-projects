@@ -704,7 +704,7 @@ body,#app{background:var(--fondo)}
 .tm-fondo{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .tm-fondo .foto{position:absolute;inset:-4%;background:url(assets/img/fondo-glass.jpg) 50% 24%/cover no-repeat;opacity:.2;mix-blend-mode:luminosity;animation:tmKen 22s ease-in-out infinite alternate}
 .tm-fondo .locutor{position:absolute;right:-8vw;top:6vh;width:min(70vh,820px);aspect-ratio:9/16;background:no-repeat 50% 0/contain;opacity:0;transition:opacity 1.2s var(--ease)}
-html[data-franja="ritual"] .tm-fondo .locutor{background-image:url(assets/img/diego-cifu-puntos.webp);opacity:.95}
+html[data-franja="ritual"] .tm-fondo .locutor{background-image:url(assets/img/diego-cifu-ritual.webp);opacity:.95}
 .tm-fondo .grano{position:absolute;inset:0;width:100%;height:100%;opacity:.16;mix-blend-mode:overlay}
 .tm-fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,30,.45) 0%,rgba(8,10,30,0) 22%,rgba(8,10,30,0) 70%,rgba(8,10,30,.6) 100%)}
 @keyframes tmKen{from{transform:scale(1.08)}to{transform:scale(1)}}
@@ -780,6 +780,36 @@ body::before{background:#0b1026}
   .banner-loc{display:flex}
 }
 @media (prefers-reduced-motion:reduce){ .tm-fondo .foto,.sonando .play-xl{animation:none} }
+/* Franja con locutor real (hoy: Ritual). La foto en puntos no se tapa:
+   en PC la columna derecha queda libre para el locutor y la publicidad
+   baja a la izquierda; "Escuchanos en" y "Las voces" se esconden en esa franja.
+   En celular la foto se asoma a la derecha y se desvanece antes de los botones. */
+html[data-franja="ritual"] .tm-fondo .locutor{-webkit-mask-image:linear-gradient(180deg,#000 48%,transparent 82%);mask-image:linear-gradient(180deg,#000 48%,transparent 82%)}
+@media (max-width:999px){
+  html[data-franja="ritual"] .tm-fondo .locutor{right:-34vw;top:3vh;width:92vw;opacity:.6;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 55%);mask-image:linear-gradient(180deg,#000 30%,transparent 55%)}
+}
+@media (min-width:1000px) and (min-height:700px){
+  html[data-franja="ritual"] .tm-fondo .locutor{right:calc(var(--pr, 32px) - 40px);top:84px;width:auto;height:calc(100svh - 84px - 96px);aspect-ratio:9/16;background-position:50% 0;background-size:contain}
+  html[data-franja="ritual"] .banner-plat,html[data-franja="ritual"] .banner-loc,html[data-franja="ritual"] .banner-sono{display:none}
+  html[data-franja="ritual"] .banner-patro{grid-column:1;grid-row:5}
+  html[data-franja="ritual"] .banner-parrilla{grid-row:2 / span 1}
+}
+/* Celular en franja con locutor: variante B (busto). Diego grande arriba,
+   el nombre del programa enorme sobre el pecho, frase y generos; el logo
+   pasa a la tarjeta de "Sonando ahora" para no taparle la cara. */
+.host-hero,.ahora-logo{display:none}
+@media (max-width:999px){
+  html[data-franja="ritual"] .tm-fondo .locutor{left:50%;right:auto;top:52px;width:170vw;max-width:none;opacity:1;transform:translateX(-50%);-webkit-mask-image:linear-gradient(180deg,#000 38%,transparent 66%);mask-image:linear-gradient(180deg,#000 38%,transparent 66%)}
+  html[data-franja="ritual"] .escena .caratula{display:none}
+  html[data-franja="ritual"] .host-hero{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:min(36vh,300px);text-align:center;width:100%}
+  .hh-titulo{font-family:"Montserrat",sans-serif;font-weight:900;font-size:min(24vw,120px);line-height:.85;letter-spacing:-.045em;text-transform:uppercase;text-shadow:0 10px 40px rgba(8,10,30,.55)}
+  .hh-frase{font-family:"Outfit","Montserrat",sans-serif;font-weight:400;font-size:18px;text-shadow:0 2px 14px rgba(8,10,30,.85)}
+  .hh-generos{display:flex;gap:8px;justify-content:center}
+  .hh-generos i{font-style:normal;font-family:"Outfit","Montserrat",sans-serif;font-size:13px;height:30px;display:inline-flex;align-items:center;padding:0 13px;border-radius:15px;background:rgba(11,16,38,.5);border:1px solid var(--vidrio-borde);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+  html[data-franja="ritual"] .ahora .eq{display:none}
+  html[data-franja="ritual"] .ahora-logo{display:grid;place-items:center;flex:none;width:92px;height:92px;border-radius:22px;background:radial-gradient(75% 85% at 30% 25%,#3561c9 0%,#14215a 55%,#0a0f2c 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+  html[data-franja="ritual"] .ahora-logo .logo-svg{width:90%;height:90%}
+}
 </style>
 
 </head>
@@ -871,6 +901,7 @@ body::before{background:#0b1026}
       </div>
 
       <div class="pila">
+        <div class="host-hero"><span class="hh-titulo">Ritual</span><span class="hh-frase">Tambores para la mente.</span><span class="hh-generos"><i>Funk</i><i>Tribal</i><i>Trance</i></span></div>
         <div class="caratula entra-op" id="caratula">
           <canvas id="viz" aria-hidden="true"></canvas>
           <div class="logo-hero" id="heroLogo" data-tm-morph style="opacity:0"><svg class="logo-svg" role="img" aria-label="TripMind Radio"><use href="#tm-logo"/></svg></div>
@@ -881,6 +912,7 @@ body::before{background:#0b1026}
           <h1 class="vo">TripMind Radio</h1>
 
           <div class="ahora entra" style="transition-delay:.26s">
+            <span class="ahora-logo" aria-hidden="true"><svg class="logo-svg"><use href="#tm-logo"/></svg></span>
             <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
             <div class="t"><a class="mono ir-sono" href="sono/">Sonando ahora<em aria-hidden="true">&rarr;</em></a><b data-titulo>Sintonizando…</b><span data-artista>TripMind Radio</span></div>
           </div>
@@ -1515,7 +1547,10 @@ body::before{background:#0b1026}
     { id:"arranque", desde:4,  hasta:8,  nombre:"El Arranque",       color:"255,158,98"  },
     { id:"brunch",   desde:8,  hasta:12, nombre:"TripMind Brunch",   color:"255,198,112" },
     { id:"tardeo",   desde:12, hasta:18, nombre:"El Tardeo",         color:"255,112,72"  },
-    { id:"backhome", desde:18, hasta:24, nombre:"Back Home With Us", color:"255,72,96"   }
+    { id:"backhome", desde:18, hasta:24, nombre:"Back Home With Us", color:"255,72,96"   },
+    // Franja con locutor real. dias: 1 = lunes. Queda apagada hasta que "inicio" tenga fecha (AAAA-MM-DD);
+    // mientras tanto solo se ve con ?franja=ritual para previsualizar.
+    { id:"ritual",   desde:20, hasta:24, nombre:"Ritual",            color:"186,104,255", dias:[1,2,3], inicio:null, locutor:"Diego Cifu" }
   ];
   var colorFranja = "255,255,255";
   var minutoBogota = function(){
@@ -1526,20 +1561,40 @@ body::before{background:#0b1026}
       return h * 60 + m;
     } catch(e){ var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
   };
-  var FOTO = { Roxie:"assets/img/roxie-mini.jpg", Matt:"assets/img/matt-mini.jpg" };
+  var FOTO = { Roxie:"assets/img/roxie-mini.jpg", Matt:"assets/img/matt-mini.jpg", "Diego Cifu":"assets/img/diego-mini.jpg" };
+  var hoyBogota = function(){
+    try {
+      var p = new Intl.DateTimeFormat("en-CA", { timeZone:"America/Bogota", year:"numeric", month:"2-digit", day:"2-digit", weekday:"short" }).formatToParts(new Date());
+      var o = {}; p.forEach(function(x){ o[x.type] = x.value; });
+      return { fecha: o.year + "-" + o.month + "-" + o.day, dia: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(o.weekday) };
+    } catch(e){ var d = new Date(); return { fecha: d.toISOString().slice(0, 10), dia: d.getDay() }; }
+  };
+  // Una franja con dias solo cuenta si ya arranco y hoy es uno de sus dias.
+  var franjaHoy = function(f){
+    if(!f.dias) return true;
+    if(!f.inicio) return false;
+    var h = hoyBogota();
+    return h.fecha >= f.inicio && f.dias.indexOf(h.dia) >= 0;
+  };
   var pintaFranja = function(){
     var min = minutoBogota();
     var forz = (location.search.match(/[?&]franja=([a-z]+)/) || [])[1];   // solo para previsualizar
     var i = 0;
-    FRANJAS.forEach(function(f, k){ if(forz ? f.id === forz : (min >= f.desde * 60 && min < f.hasta * 60)) i = k; });
-    var f = FRANJAS[i], sig = FRANJAS[(i + 1) % FRANJAS.length];
-    if(forz) min = f.desde * 60 + Math.round((f.hasta - f.desde) * 24);
+    var vale = function(f){ return forz ? true : franjaHoy(f); };
+    FRANJAS.forEach(function(f, k){ if(forz ? f.id === forz : (vale(f) && min >= f.desde * 60 && min < f.hasta * 60)) i = k; });
+    var f = FRANJAS[i], sig = null;
+    for(var k = 1; k < FRANJAS.length && !sig; k++){ var c = FRANJAS[(i + k) % FRANJAS.length]; if(!c.dias) sig = c; }
+    // Si una franja con locutor empieza dentro de esta (Back Home -> Ritual), esta termina ahi.
+    var corta = FRANJAS.filter(function(c){ return c !== f && c.dias && c.desde > f.desde && c.desde < f.hasta && (forz ? false : vale(c)); })[0];
+    var hasta = corta ? corta.desde : f.hasta;
+    if(corta) sig = corta;
+    if(forz) min = f.desde * 60 + Math.round((hasta - f.desde) * 24);
     colorFranja = f.color;
     document.documentElement.setAttribute("data-franja", f.id);
     document.documentElement.style.setProperty("--fr", f.color);
     if(!$("#bannerAhora")) return;
-    var dur = (f.hasta - f.desde) * 60, pas = Math.max(0, Math.min(dur, min - f.desde * 60)), falta = dur - pas;
-    var q = window.quienAlAire(Math.floor(min / 60));
+    var dur = (hasta - f.desde) * 60, pas = Math.max(0, Math.min(dur, min - f.desde * 60)), falta = dur - pas;
+    var q = f.locutor ? [f.locutor] : window.quienAlAire(Math.floor(min / 60));
     $("#baProg").textContent = f.nombre;
     $("#baCon").textContent = q.length ? "Con " + (q.length === 2 ? "Roxie y Matt" : q[0]) : "Solo m\u00fasica a esta hora";
     var fotos = $("#baFotos"), clave = q.join("+");
