@@ -1564,7 +1564,7 @@ html.con-foto .tm-fondo .locutor{-webkit-mask-image:linear-gradient(180deg,#000 
     // Franja con locutor real. dias: 1 = lunes. Queda apagada hasta que "inicio" tenga fecha (AAAA-MM-DD);
     // mientras tanto solo se ve con ?franja=ritual para previsualizar.
     { id:"ritual",   desde:20, hasta:24, nombre:"Ritual",            color:"186,104,255", dias:[1,2,3], inicio:"2026-12-02", locutor:"Diego Cifuentes", foto:"assets/img/diego-cifu-ritual-2.webp", generos:["Funk","Tribal","Trance"] },
-    { id:"previa",   desde:20, hasta:24, nombre:"La Previa",           color:"255,150,70", dias:[4,5,6], inicio:"2026-12-03", locutor:"Capital Sun", foto:null, generos:["House","Tech house"] }
+    { id:"previa",   desde:20, hasta:24, nombre:"La Previa",           color:"255,150,70", dias:[4,5,6], inicio:"2026-12-03", extra:["2026-12-02"], locutor:"Capital Sun", foto:null, generos:["House","Tech house"] }
   ];
   var colorFranja = "255,255,255";
   var minutoBogota = function(){
@@ -1586,8 +1586,9 @@ html.con-foto .tm-fondo .locutor{-webkit-mask-image:linear-gradient(180deg,#000 
   // Una franja con dias solo cuenta si ya arranco y hoy es uno de sus dias.
   var franjaHoy = function(f){
     if(!f.dias) return true;
-    if(!f.inicio) return false;
     var h = hoyBogota();
+    if(f.extra && f.extra.indexOf(h.fecha) >= 0) return true;   // noche suelta fuera de sus dias
+    if(!f.inicio) return false;
     return h.fecha >= f.inicio && f.dias.indexOf(h.dia) >= 0;
   };
   // La parrilla de la portada pregunta aqui si hoy hay Ritual.
@@ -2655,7 +2656,8 @@ var TM_PLATAFORMAS = [
   // Noches con locutor (Ritual lun-mie, La Previa jue-sab): Back Home hasta las 8 p. m. y luego el programa.
   var NOCHE = [["ritual","Ritual"],["previa","La Previa"]];
   var forzNoche = false, pidio = (location.search.match(/[?&]franja=([a-z]+)/) || [])[1];
-  NOCHE.sort(function(a, b){ return (b[0] === pidio) - (a[0] === pidio); });
+  var alAire = (window.tmFranjaActual || {}).id;
+  NOCHE.sort(function(a, b){ return ((b[0] === pidio) * 2 + (b[0] === alAire)) - ((a[0] === pidio) * 2 + (a[0] === alAire)); });
   NOCHE.forEach(function(n){
     if(!(window.tmFranjaHoy && window.tmFranjaHoy(n[0])) || PROGRAMAS.length > 5) return;
     PROGRAMAS[3] = { nombre:"Back Home With Us", desde:18, hasta:20, horas:"6p\u20138p" };
