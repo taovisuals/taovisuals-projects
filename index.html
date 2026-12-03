@@ -809,7 +809,13 @@ html[data-franja="ritual"] .tm-fondo .locutor{-webkit-mask-image:linear-gradient
   .hh-generos i{font-style:normal;font-family:"Outfit","Montserrat",sans-serif;font-size:13px;height:30px;display:inline-flex;align-items:center;padding:0 13px;border-radius:15px;background:rgba(11,16,38,.5);border:1px solid var(--vidrio-borde);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
   html[data-franja="ritual"] .ahora .eq{display:none}
   html[data-franja="ritual"] .ahora-logo{display:grid;place-items:center;flex:none;width:92px;height:92px;border-radius:22px;background:radial-gradient(75% 85% at 30% 25%,#3561c9 0%,#14215a 55%,#0a0f2c 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
-  html[data-franja="ritual"] .ahora-logo .logo-svg{width:90%;height:90%}
+
+  .hh-vivo{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 14px;border-radius:15px;background:rgba(255,77,61,.22);border:1px solid rgba(255,120,110,.55);font-family:"Montserrat",sans-serif;font-weight:600;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);margin-bottom:4px}
+  .hh-vivo i{width:7px;height:7px;border-radius:50%;background:var(--al-aire);animation:latido 1.8s ease-out infinite}
+  html[data-franja="ritual"] .ahora{background:rgba(11,16,38,.62)}
+  html[data-franja="ritual"] .ahora .mono,html[data-franja="ritual"] .ahora [data-artista]{color:#d9dcf2}
+  html[data-franja="ritual"] .ahora-logo{overflow:hidden}
+  html[data-franja="ritual"] .ahora-logo .logo-svg{width:70%;height:70%;margin-top:-3%}
 }
 </style>
 
@@ -902,7 +908,7 @@ html[data-franja="ritual"] .tm-fondo .locutor{-webkit-mask-image:linear-gradient
       </div>
 
       <div class="pila">
-        <div class="host-hero"><span class="hh-titulo">Ritual</span><span class="hh-generos"><i>Funk</i><i>Tribal</i><i>Trance</i></span></div>
+        <div class="host-hero"><span class="hh-vivo"><i></i>En vivo ahora en nuestra se&ntilde;al</span><span class="hh-titulo">Ritual</span><span class="hh-generos"><i>Funk</i><i>Tribal</i><i>Trance</i></span></div>
         <div class="caratula entra-op" id="caratula">
           <canvas id="viz" aria-hidden="true"></canvas>
           <div class="logo-hero" id="heroLogo" data-tm-morph style="opacity:0"><svg class="logo-svg" role="img" aria-label="TripMind Radio"><use href="#tm-logo"/></svg></div>
@@ -1361,6 +1367,9 @@ html[data-franja="ritual"] .tm-fondo .locutor{-webkit-mask-image:linear-gradient
         var sig = (!live && d.playing_next) ? limpia(d.playing_next.song, d.playing_next.playlist) : null;
         var titulo = live ? (d.live.streamer_name ? "En vivo con " + d.live.streamer_name : "En vivo") : c.t;
         var artista = live ? "TripMind Radio" : c.a + (sig && sig.n ? " \u00b7 Luego: " + sig.n : "");
+        // En una franja con locutor (Ritual) la senal en vivo es ese programa: se dice claro.
+        var fr = window.tmFranjaActual;
+        if(fr && fr.locutor){ artista = fr.nombre + " \u00b7 En vivo con " + fr.locutor; if(live && !d.live.streamer_name) titulo = fr.nombre + " en vivo"; }
         setNow(titulo, artista);
         telemetria(d);
         var bsCaja = $("#bsLista"), bs = $("#bannerSono");
@@ -1597,13 +1606,14 @@ html[data-franja="ritual"] .tm-fondo .locutor{-webkit-mask-image:linear-gradient
     if(corta) sig = corta;
     if(forz) min = f.desde * 60 + Math.round((hasta - f.desde) * 24);
     colorFranja = f.color;
+    window.tmFranjaActual = f;
     document.documentElement.setAttribute("data-franja", f.id);
     document.documentElement.style.setProperty("--fr", f.color);
     if(!$("#bannerAhora")) return;
     var dur = (hasta - f.desde) * 60, pas = Math.max(0, Math.min(dur, min - f.desde * 60)), falta = dur - pas;
     var q = f.locutor ? [f.locutor] : window.quienAlAire(Math.floor(min / 60));
     $("#baProg").textContent = f.nombre;
-    $("#baCon").textContent = q.length ? "Con " + (q.length === 2 ? "Roxie y Matt" : q[0]) : "Solo m\u00fasica a esta hora";
+    $("#baCon").textContent = f.locutor ? "En vivo ahora \u00b7 Con " + f.locutor : (q.length ? "Con " + (q.length === 2 ? "Roxie y Matt" : q[0]) : "Solo m\u00fasica a esta hora");
     var fotos = $("#baFotos"), clave = q.join("+");
     if(fotos.getAttribute("data-q") !== clave){
       fotos.setAttribute("data-q", clave); fotos.textContent = "";
