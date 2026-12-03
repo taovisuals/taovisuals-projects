@@ -1564,7 +1564,7 @@ html.con-foto .tm-fondo .locutor{-webkit-mask-image:linear-gradient(180deg,#000 
     // Franja con locutor real. dias: 1 = lunes. Queda apagada hasta que "inicio" tenga fecha (AAAA-MM-DD);
     // mientras tanto solo se ve con ?franja=ritual para previsualizar.
     { id:"ritual",   desde:20, hasta:24, nombre:"Ritual",            color:"186,104,255", dias:[1,2,3], inicio:"2026-12-02", locutor:"Diego Cifuentes", foto:"assets/img/diego-cifu-ritual-2.webp", generos:["Funk","Tribal","Trance"] },
-    { id:"depre",    desde:20, hasta:24, nombre:"De Pre Con TripMind", color:"255,150,70", dias:[4,5,6], inicio:"2026-12-03", locutor:"Thorne", foto:"assets/img/thorne-depre.webp", ancho:"118vw", generos:["House","Tech house"] }
+    { id:"previa",   desde:20, hasta:24, nombre:"La Previa",           color:"255,150,70", dias:[4,5,6], inicio:"2026-12-03", locutor:"Thorne", foto:"assets/img/thorne-depre.webp", ancho:"118vw", generos:["House","Tech house"] }
   ];
   var colorFranja = "255,255,255";
   var minutoBogota = function(){
@@ -2652,8 +2652,8 @@ var TM_PLATAFORMAS = [
     { nombre:"Back Home With Us",  desde:18, hasta:24, horas:"6p\u201312a" },
     { nombre:"Melodic Nights",     desde:0,  hasta:4,  horas:"12a\u20134a"  }
   ];
-  // Noches con locutor (Ritual lun-mie, De Pre jue-sab): Back Home hasta las 8 p. m. y luego el programa.
-  var NOCHE = [["ritual","Ritual"],["depre","De Pre Con TripMind"]];
+  // Noches con locutor (Ritual lun-mie, La Previa jue-sab): Back Home hasta las 8 p. m. y luego el programa.
+  var NOCHE = [["ritual","Ritual"],["previa","La Previa"]];
   var forzNoche = false, pidio = (location.search.match(/[?&]franja=([a-z]+)/) || [])[1];
   NOCHE.sort(function(a, b){ return (b[0] === pidio) - (a[0] === pidio); });
   NOCHE.forEach(function(n){
