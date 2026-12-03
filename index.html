@@ -704,7 +704,7 @@ body,#app{background:var(--fondo)}
 .tm-fondo{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .tm-fondo .foto{position:absolute;inset:-4%;background:url(assets/img/fondo-glass.jpg) 50% 24%/cover no-repeat;opacity:.2;mix-blend-mode:luminosity;animation:tmKen 22s ease-in-out infinite alternate}
 .tm-fondo .locutor{position:absolute;right:-8vw;top:6vh;width:min(70vh,820px);aspect-ratio:9/16;background:no-repeat 50% 0/contain;opacity:0;transition:opacity 1.2s var(--ease)}
-html[data-franja="ritual"] .tm-fondo .locutor{background-image:url(assets/img/diego-cifu-ritual-2.webp);opacity:.95}
+html.con-foto .tm-fondo .locutor{background-image:var(--foto-locutor);opacity:.95}
 .tm-fondo .grano{position:absolute;inset:0;width:100%;height:100%;opacity:.16;mix-blend-mode:overlay}
 .tm-fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,30,.45) 0%,rgba(8,10,30,0) 22%,rgba(8,10,30,0) 70%,rgba(8,10,30,.6) 100%)}
 @keyframes tmKen{from{transform:scale(1.08)}to{transform:scale(1)}}
@@ -785,38 +785,40 @@ body::before{background:#0b1026}
    en PC la columna derecha queda libre para el locutor y la publicidad
    baja a la izquierda; "Escuchanos en" y "Las voces" se esconden en esa franja.
    En celular la foto se asoma a la derecha y se desvanece antes de los botones. */
-html[data-franja="ritual"] .tm-fondo .locutor{-webkit-mask-image:linear-gradient(180deg,#000 48%,transparent 82%);mask-image:linear-gradient(180deg,#000 48%,transparent 82%)}
+html.con-foto .tm-fondo .locutor{-webkit-mask-image:linear-gradient(180deg,#000 48%,transparent 82%);mask-image:linear-gradient(180deg,#000 48%,transparent 82%)}
 @media (max-width:999px){
-  html[data-franja="ritual"] .tm-fondo .locutor{right:-34vw;top:3vh;width:92vw;opacity:.6;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 55%);mask-image:linear-gradient(180deg,#000 30%,transparent 55%)}
+  html.con-foto .tm-fondo .locutor{right:-34vw;top:3vh;width:92vw;opacity:.6;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 55%);mask-image:linear-gradient(180deg,#000 30%,transparent 55%)}
 }
 @media (min-width:1000px) and (min-height:700px){
-  html[data-franja="ritual"] .tm-fondo .locutor{right:calc(var(--pr, 32px) - 40px);top:84px;width:auto;height:calc(100svh - 84px - 96px);aspect-ratio:9/16;background-position:50% 0;background-size:contain}
-  html[data-franja="ritual"] .banner-plat,html[data-franja="ritual"] .banner-loc,html[data-franja="ritual"] .banner-sono{display:none}
-  html[data-franja="ritual"] .banner-patro{grid-column:1;grid-row:5}
-  html[data-franja="ritual"] .banner-parrilla{grid-row:2 / span 1}
+  html.con-foto .tm-fondo .locutor{right:calc(var(--pr, 32px) - 40px);top:84px;width:auto;height:calc(100svh - 84px - 96px);aspect-ratio:9/16;background-position:50% 0;background-size:contain}
+  html.con-foto .banner-plat,html.con-foto .banner-loc,html.con-foto .banner-sono{display:none}
+  html.con-foto .banner-patro{grid-column:1;grid-row:5}
+  html.con-foto .banner-parrilla{grid-row:2 / span 1}
 }
 /* Celular en franja con locutor: variante B (busto). Diego grande arriba,
    el nombre del programa enorme sobre el pecho, frase y generos; el logo
    pasa a la tarjeta de "Sonando ahora" para no taparle la cara. */
 .host-hero,.ahora-logo{display:none}
 @media (max-width:999px){
-  html[data-franja="ritual"] .tm-fondo .locutor{left:50%;right:auto;top:52px;width:170vw;max-width:none;opacity:1;transform:translateX(-50%);-webkit-mask-image:linear-gradient(180deg,#000 38%,transparent 66%);mask-image:linear-gradient(180deg,#000 38%,transparent 66%)}
-  html[data-franja="ritual"] .escena .caratula{display:none}
-  html[data-franja="ritual"] .host-hero{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:min(36vh,300px);text-align:center;width:100%}
+  html.con-foto .tm-fondo .locutor{left:50%;right:auto;top:52px;width:170vw;max-width:none;opacity:1;transform:translateX(-50%);-webkit-mask-image:linear-gradient(180deg,#000 38%,transparent 66%);mask-image:linear-gradient(180deg,#000 38%,transparent 66%)}
+  html.con-foto .escena .caratula{display:none}
+  html.con-locutor .host-hero{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:min(36vh,300px);text-align:center;width:100%}
+  html.con-locutor:not(.con-foto) .host-hero{padding-top:6px}
+  .hh-titulo.largo{font-size:min(12.5vw,64px)!important;line-height:.92;max-width:94vw}
   .hh-titulo{font-family:"Montserrat",sans-serif;font-weight:900;font-size:min(24vw,120px);line-height:.85;letter-spacing:-.045em;text-transform:uppercase;text-shadow:0 10px 40px rgba(8,10,30,.55)}
   .hh-frase{font-family:"Outfit","Montserrat",sans-serif;font-weight:400;font-size:18px;text-shadow:0 2px 14px rgba(8,10,30,.85)}
   .hh-generos{display:flex;gap:8px;justify-content:center}
   .hh-generos i{font-style:normal;font-family:"Outfit","Montserrat",sans-serif;font-size:13px;height:30px;display:inline-flex;align-items:center;padding:0 13px;border-radius:15px;background:rgba(11,16,38,.5);border:1px solid var(--vidrio-borde);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
-  html[data-franja="ritual"] .ahora .eq{display:none}
-  html[data-franja="ritual"] .ahora-logo{display:grid;place-items:center;flex:none;width:92px;height:92px;border-radius:22px;background:radial-gradient(75% 85% at 30% 25%,#3561c9 0%,#14215a 55%,#0a0f2c 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+  html.con-foto .ahora .eq{display:none}
+  html.con-foto .ahora-logo{display:grid;place-items:center;flex:none;width:92px;height:92px;border-radius:22px;background:radial-gradient(75% 85% at 30% 25%,#3561c9 0%,#14215a 55%,#0a0f2c 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
 
   .hh-vivo{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 14px;border-radius:15px;background:rgba(255,77,61,.22);border:1px solid rgba(255,120,110,.55);font-family:"Montserrat",sans-serif;font-weight:600;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);margin-bottom:4px}
   .hh-vivo i{width:7px;height:7px;border-radius:50%;background:var(--al-aire);animation:latido 1.8s ease-out infinite}
-  html[data-franja="ritual"] .ahora{background:rgba(11,16,38,.62)}
-  html[data-franja="ritual"] .ahora .mono,html[data-franja="ritual"] .ahora [data-artista]{color:#d9dcf2}
-  html[data-franja="ritual"] .ahora-logo{overflow:hidden}
-  html[data-franja="ritual"] .ahora-logo{position:relative}
-  html[data-franja="ritual"] .ahora-logo .logo-svg{position:absolute;left:50%;top:50%;width:84%;height:84%;transform:translate(-50%,-50%)}
+  html.con-foto .ahora{background:rgba(11,16,38,.62)}
+  html.con-foto .ahora .mono,html.con-foto .ahora [data-artista]{color:#d9dcf2}
+  html.con-foto .ahora-logo{overflow:hidden}
+  html.con-foto .ahora-logo{position:relative}
+  html.con-foto .ahora-logo .logo-svg{position:absolute;left:50%;top:50%;width:84%;height:84%;transform:translate(-50%,-50%)}
 }
 </style>
 
@@ -909,7 +911,7 @@ html[data-franja="ritual"] .tm-fondo .locutor{-webkit-mask-image:linear-gradient
       </div>
 
       <div class="pila">
-        <div class="host-hero"><span class="hh-vivo"><i></i>En vivo ahora en nuestra se&ntilde;al</span><span class="hh-titulo">Ritual</span><span class="hh-generos"><i>Funk</i><i>Tribal</i><i>Trance</i></span></div>
+        <div class="host-hero"><span class="hh-vivo"><i></i>En vivo ahora en nuestra se&ntilde;al</span><span class="hh-titulo"></span><span class="hh-generos"></span></div>
         <div class="caratula entra-op" id="caratula">
           <canvas id="viz" aria-hidden="true"></canvas>
           <div class="logo-hero" id="heroLogo" data-tm-morph style="opacity:0"><svg class="logo-svg" role="img" aria-label="TripMind Radio"><use href="#tm-logo"/></svg></div>
@@ -1561,7 +1563,8 @@ html[data-franja="ritual"] .tm-fondo .locutor{-webkit-mask-image:linear-gradient
     { id:"backhome", desde:18, hasta:24, nombre:"Back Home With Us", color:"255,72,96"   },
     // Franja con locutor real. dias: 1 = lunes. Queda apagada hasta que "inicio" tenga fecha (AAAA-MM-DD);
     // mientras tanto solo se ve con ?franja=ritual para previsualizar.
-    { id:"ritual",   desde:20, hasta:24, nombre:"Ritual",            color:"186,104,255", dias:[1,2,3], inicio:"2026-12-02", locutor:"Diego Cifuentes" }
+    { id:"ritual",   desde:20, hasta:24, nombre:"Ritual",            color:"186,104,255", dias:[1,2,3], inicio:"2026-12-02", locutor:"Diego Cifuentes", foto:"assets/img/diego-cifu-ritual-2.webp", generos:["Funk","Tribal","Trance"] },
+    { id:"depre",    desde:20, hasta:24, nombre:"De Pre Con TripMind", color:"255,150,70", dias:[4,5,6], inicio:"2026-12-03", locutor:"Thorne", foto:null, generos:["House","Tech house"] }
   ];
   var colorFranja = "255,255,255";
   var minutoBogota = function(){
@@ -1609,6 +1612,16 @@ html[data-franja="ritual"] .tm-fondo .locutor{-webkit-mask-image:linear-gradient
     colorFranja = f.color;
     window.tmFranjaActual = f;
     document.documentElement.setAttribute("data-franja", f.id);
+    var raiz = document.documentElement;
+    raiz.classList.toggle("con-locutor", !!f.locutor);
+    raiz.classList.toggle("con-foto", !!(f.locutor && f.foto));
+    if(f.foto) raiz.style.setProperty("--foto-locutor", 'url("' + f.foto + '")');
+    var hhT = document.querySelector(".hh-titulo"), hhG = document.querySelector(".hh-generos");
+    if(hhT && f.locutor){
+      hhT.textContent = f.nombre; hhT.classList.toggle("largo", f.nombre.length > 10);
+      hhG.textContent = "";
+      (f.generos || []).forEach(function(g){ var i = document.createElement("i"); i.textContent = g; hhG.appendChild(i); });
+    }
     document.documentElement.style.setProperty("--fr", f.color);
     if(!$("#bannerAhora")) return;
     var dur = (hasta - f.desde) * 60, pas = Math.max(0, Math.min(dur, min - f.desde * 60)), falta = dur - pas;
@@ -2638,12 +2651,16 @@ var TM_PLATAFORMAS = [
     { nombre:"Back Home With Us",  desde:18, hasta:24, horas:"6p\u201312a" },
     { nombre:"Melodic Nights",     desde:0,  hasta:4,  horas:"12a\u20134a"  }
   ];
-  // Lunes a miercoles, desde que arranco: Back Home hasta las 8 p. m. y luego Ritual.
-  if(window.tmFranjaHoy && window.tmFranjaHoy("ritual")){
+  // Noches con locutor (Ritual lun-mie, De Pre jue-sab): Back Home hasta las 8 p. m. y luego el programa.
+  var NOCHE = [["ritual","Ritual"],["depre","De Pre Con TripMind"]];
+  var forzNoche = false, pidio = (location.search.match(/[?&]franja=([a-z]+)/) || [])[1];
+  NOCHE.sort(function(a, b){ return (b[0] === pidio) - (a[0] === pidio); });
+  NOCHE.forEach(function(n){
+    if(!(window.tmFranjaHoy && window.tmFranjaHoy(n[0])) || PROGRAMAS.length > 5) return;
     PROGRAMAS[3] = { nombre:"Back Home With Us", desde:18, hasta:20, horas:"6p\u20138p" };
-    PROGRAMAS.splice(4, 0, { nombre:"Ritual", desde:20, hasta:24, horas:"8p\u201312a" });
-  }
-  var forzRitual = ((location.search.match(/[?&]franja=([a-z]+)/) || [])[1]) === "ritual";
+    PROGRAMAS.splice(4, 0, { nombre:n[1], desde:20, hasta:24, horas:"8p\u201312a" });
+    if(((location.search.match(/[?&]franja=([a-z]+)/) || [])[1]) === n[0]) forzNoche = true;
+  });
 
   function horaBogota(){
     try{
@@ -2666,7 +2683,7 @@ var TM_PLATAFORMAS = [
   });
 
   function pintar(){
-    var h = forzRitual ? 21 : horaBogota(), activo = -1;
+    var h = forzNoche ? 21 : horaBogota(), activo = -1;
     PROGRAMAS.forEach(function(p, n){
       if(h >= p.desde && h < p.hasta) activo = n;
     });
