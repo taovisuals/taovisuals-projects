@@ -1561,7 +1561,7 @@ html[data-franja="ritual"] .tm-fondo .locutor{-webkit-mask-image:linear-gradient
     { id:"backhome", desde:18, hasta:24, nombre:"Back Home With Us", color:"255,72,96"   },
     // Franja con locutor real. dias: 1 = lunes. Queda apagada hasta que "inicio" tenga fecha (AAAA-MM-DD);
     // mientras tanto solo se ve con ?franja=ritual para previsualizar.
-    { id:"ritual",   desde:20, hasta:24, nombre:"Ritual",            color:"186,104,255", dias:[1,2,3], inicio:"2026-12-02", locutor:"Diego Cifu" }
+    { id:"ritual",   desde:20, hasta:24, nombre:"Ritual",            color:"186,104,255", dias:[1,2,3], inicio:"2026-12-02", locutor:"Diego Cifuentes" }
   ];
   var colorFranja = "255,255,255";
   var minutoBogota = function(){
@@ -1572,7 +1572,7 @@ html[data-franja="ritual"] .tm-fondo .locutor{-webkit-mask-image:linear-gradient
       return h * 60 + m;
     } catch(e){ var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
   };
-  var FOTO = { Roxie:"assets/img/roxie-mini.jpg", Matt:"assets/img/matt-mini.jpg", "Diego Cifu":"assets/img/diego-mini.jpg" };
+  var FOTO = { Roxie:"assets/img/roxie-mini.jpg", Matt:"assets/img/matt-mini.jpg", "Diego Cifuentes":"assets/img/diego-mini.jpg" };
   var hoyBogota = function(){
     try {
       var p = new Intl.DateTimeFormat("en-CA", { timeZone:"America/Bogota", year:"numeric", month:"2-digit", day:"2-digit", weekday:"short" }).formatToParts(new Date());

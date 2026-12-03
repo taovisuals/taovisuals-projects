@@ -1,6 +1,6 @@
 // TripMind Radio — service worker. Cachea la cáscara de la app para que abra rápido
 // y se pueda instalar. El stream y la API de "ahora suena" nunca se cachean.
-const VERSION = "tmr-v58";
+const VERSION = "tmr-v59";
 const SHELL = [
   "./",
   "index.html",
