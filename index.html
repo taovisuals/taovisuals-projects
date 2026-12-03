@@ -732,6 +732,7 @@ body::before{background:#0b1026}
 /* Caratula: el logo siempre en primer plano */
 .caratula{background:radial-gradient(75% 85% at 30% 25%,#3561c9 0%,#14215a 55%,#0a0f2c 100%);border-radius:34px;box-shadow:0 40px 100px -30px rgba(2,4,20,.9),inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.1)}
 .caratula .logo-hero{width:80%}
+@media (min-width:1000px) and (min-height:700px){ .escena .caratula{max-width:clamp(220px, calc(100svh - 520px), 380px)} }
 .caratula .esquina{color:rgba(255,255,255,.7)}
 
 /* Tipografia fina para lo que suena y los programas */
@@ -901,7 +902,7 @@ html[data-franja="ritual"] .tm-fondo .locutor{-webkit-mask-image:linear-gradient
       </div>
 
       <div class="pila">
-        <div class="host-hero"><span class="hh-titulo">Ritual</span><span class="hh-frase">Tambores para la mente.</span><span class="hh-generos"><i>Funk</i><i>Tribal</i><i>Trance</i></span></div>
+        <div class="host-hero"><span class="hh-titulo">Ritual</span><span class="hh-generos"><i>Funk</i><i>Tribal</i><i>Trance</i></span></div>
         <div class="caratula entra-op" id="caratula">
           <canvas id="viz" aria-hidden="true"></canvas>
           <div class="logo-hero" id="heroLogo" data-tm-morph style="opacity:0"><svg class="logo-svg" role="img" aria-label="TripMind Radio"><use href="#tm-logo"/></svg></div>
