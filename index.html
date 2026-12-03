@@ -1564,7 +1564,7 @@ html.con-foto .tm-fondo .locutor{-webkit-mask-image:linear-gradient(180deg,#000 
     // Franja con locutor real. dias: 1 = lunes. Queda apagada hasta que "inicio" tenga fecha (AAAA-MM-DD);
     // mientras tanto solo se ve con ?franja=ritual para previsualizar.
     { id:"ritual",   desde:20, hasta:24, nombre:"Ritual",            color:"186,104,255", dias:[1,2,3], inicio:"2026-12-02", locutor:"Diego Cifuentes", foto:"assets/img/diego-cifu-ritual-2.webp", generos:["Funk","Tribal","Trance"] },
-    { id:"previa",   desde:20, hasta:24, nombre:"La Previa",           color:"255,150,70", dias:[4,5,6], inicio:"2026-12-03", locutor:"Thorne", foto:"assets/img/thorne-depre.webp", ancho:"118vw", generos:["House","Tech house"] }
+    { id:"previa",   desde:20, hasta:24, nombre:"La Previa",           color:"255,150,70", dias:[4,5,6], inicio:"2026-12-03", locutor:"Thorne", foto:null, generos:["House","Tech house"] }
   ];
   var colorFranja = "255,255,255";
   var minutoBogota = function(){
@@ -1575,7 +1575,7 @@ html.con-foto .tm-fondo .locutor{-webkit-mask-image:linear-gradient(180deg,#000 
       return h * 60 + m;
     } catch(e){ var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
   };
-  var FOTO = { Roxie:"assets/img/roxie-mini.jpg", Matt:"assets/img/matt-mini.jpg", "Diego Cifuentes":"assets/img/diego-mini.jpg", Thorne:"assets/img/thorne-mini.jpg" };
+  var FOTO = { Roxie:"assets/img/roxie-mini.jpg", Matt:"assets/img/matt-mini.jpg", "Diego Cifuentes":"assets/img/diego-mini.jpg" };
   var hoyBogota = function(){
     try {
       var p = new Intl.DateTimeFormat("en-CA", { timeZone:"America/Bogota", year:"numeric", month:"2-digit", day:"2-digit", weekday:"short" }).formatToParts(new Date());
