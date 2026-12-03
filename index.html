@@ -1550,7 +1550,7 @@ html[data-franja="ritual"] .tm-fondo .locutor{-webkit-mask-image:linear-gradient
     { id:"backhome", desde:18, hasta:24, nombre:"Back Home With Us", color:"255,72,96"   },
     // Franja con locutor real. dias: 1 = lunes. Queda apagada hasta que "inicio" tenga fecha (AAAA-MM-DD);
     // mientras tanto solo se ve con ?franja=ritual para previsualizar.
-    { id:"ritual",   desde:20, hasta:24, nombre:"Ritual",            color:"186,104,255", dias:[1,2,3], inicio:null, locutor:"Diego Cifu" }
+    { id:"ritual",   desde:20, hasta:24, nombre:"Ritual",            color:"186,104,255", dias:[1,2,3], inicio:"2026-12-02", locutor:"Diego Cifu" }
   ];
   var colorFranja = "255,255,255";
   var minutoBogota = function(){
@@ -1575,6 +1575,12 @@ html[data-franja="ritual"] .tm-fondo .locutor{-webkit-mask-image:linear-gradient
     if(!f.inicio) return false;
     var h = hoyBogota();
     return h.fecha >= f.inicio && f.dias.indexOf(h.dia) >= 0;
+  };
+  // La parrilla de la portada pregunta aqui si hoy hay Ritual.
+  window.tmFranjaHoy = function(id){
+    if(((location.search.match(/[?&]franja=([a-z]+)/) || [])[1]) === id) return true;
+    var f = FRANJAS.filter(function(x){ return x.id === id; })[0];
+    return !!f && franjaHoy(f);
   };
   var pintaFranja = function(){
     var min = minutoBogota();
@@ -2620,6 +2626,12 @@ var TM_PLATAFORMAS = [
     { nombre:"Back Home With Us",  desde:18, hasta:24, horas:"6p\u201312a" },
     { nombre:"Melodic Nights",     desde:0,  hasta:4,  horas:"12a\u20134a"  }
   ];
+  // Lunes a miercoles, desde que arranco: Back Home hasta las 8 p. m. y luego Ritual.
+  if(window.tmFranjaHoy && window.tmFranjaHoy("ritual")){
+    PROGRAMAS[3] = { nombre:"Back Home With Us", desde:18, hasta:20, horas:"6p\u20138p" };
+    PROGRAMAS.splice(4, 0, { nombre:"Ritual", desde:20, hasta:24, horas:"8p\u201312a" });
+  }
+  var forzRitual = ((location.search.match(/[?&]franja=([a-z]+)/) || [])[1]) === "ritual";
 
   function horaBogota(){
     try{
@@ -2642,7 +2654,7 @@ var TM_PLATAFORMAS = [
   });
 
   function pintar(){
-    var h = horaBogota(), activo = -1;
+    var h = forzRitual ? 21 : horaBogota(), activo = -1;
     PROGRAMAS.forEach(function(p, n){
       if(h >= p.desde && h < p.hasta) activo = n;
     });
